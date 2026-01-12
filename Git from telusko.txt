@@ -1,0 +1,118 @@
+Git from telusko
+
+It is a distributed version control system.
+version control systems
+-local version control 
+-Centralized Version Control System(CVCS)
+-Distributed Version Control System
+
+Git 2005
+
+git --version //to know the version 
+If you don't have it, you can download it online at their website.
+git config //get all the commands available.
+git config --global --list //to see the credentials if they are already present.
+git config --global user.name "navin"
+git config --global user.email "xyz@gmail.com"
+//the above two commands can be used to set the user details 
+
+staging area: it's a place where git knows what files to track. 
+
+working directory: A working directory is the specific folder on a computer's file system where a program or command-line interface is currently operating.
+
+local repository: A copy of files and version history stored in the computer itself. You don't need internet to do this. This is a .git folder in the root of the project folder. This is hidden to us. It has all the meta data about the files needed to later save in the remote repository. 
+
+git status: tell us the status of the local repository. What all files have changes that aren't staged and all the files that aren't being tracked by git as well.
+git init: To create a git local repository By default it will be on branch master with no commits.
+git init -b main: To create the main repository as main and not master.
+Once git is initialised, a local repository is created and you need to add what ever files you wanna add to the local repo from working directory as you wish. You can see the untracked files in git status.
+
+git add filename.txt: to add a file to the staging area.
+stage is where you hold changes we intend to include in our next commit. It allows you to selectively choose which modifications from your working directory will be part of the snapshot.
+commit is a snapshot of a project.  
+git add .: to add all the files to the staging area.
+
+git log: to see all the commits made so far.
+git log --pretty=oneline: to get the commits and their messages without other info for readability.
+git rm --cached filename.txt: to unstage a file.
+git commit: to commit but it will ask you to give the commit message and without a message, commit is aborted.
+git commit -m "your message": it sends the message wit the commit.
+
+For every commit, git has a checksum. It uses this checksum to track new changes. 
+
+If you want to skip the staging part and directly commit something, you need to use -a in the command
+git commit -a -m "message"
+
+git diff: used to see all the changes in the files(eg. new lines added and what is added etc.) from local repo vs working dir. Shows the unstaged changes.
+git diff --staged: difference between stages and last committed. 
+
+git rm --cached creds.txt: This removes the file from the staging area and then it is supposed to be committed to be deleted. To remove a file from local repo which is committed. Don't delete the files in working repo and expect them to be deleted in the git commit or the local repo.
+
+git clone remoterepourl: clones the code.
+git branch -M main: to name your branch main after you initialise git.
+
+https needs you to verify your account everytime you commit to a different repo even from the same device. ssh needs you to only very yourself once in a single device. To do that use the following command. 
+ssh-keygen -o
+It asks you the file where you wish to store your ssh key. If left blank, it takes a default filename. 
+It asks for a password which you can leave blank as well.
+A new SSH key is created for you. ssh folder is created not in your project repo but in a default place. This has two files, id_rsa and id_rsa.pub.
+The file id_rsa.pub has your ssh that you're gonna copy and paste in github> settings> SSH and GPG keys> new ssh key> give title and paste the ssh> add ssh key. 
+This makes it so that you don't have to verify yourself to add to that particular GitHub account. You need to use the ssh and not the https when committing to the remote repo. Client and server are connected now. 
+
+git remote add origin sshlink: This is to origin that is add link. 
+git push -u origin main: to push your commits to the GitHub remote repository.
+git remote -v: gives us the fetch and push origin i.e., the GitHub links.
+origin is just the name you are giving.
+
+Tag are kinda like version names. These tags are typically used after a version of the software is fully made and is ready to be released. So it comes after multiple commits.
+
+git tag: to see all the tags given for this project.
+tags are of two types annotated and lightweight. 
+git tag -a v1.0 -m "first release" : this is an annotated tag. 
+git show v1.0: v1.0 is a tag and this command will give you all the information about the tag like the author and the commit that led to that. 
+The tags that are created above are created in your local machine and not to your remote repo. You need to push the tags as well.
+git push origin v1.0
+
+branches in git:
+git checkout -b branchname: to create a new branch
+git checkout branchname: if the branch already exists
+git branch: to see all the branches and currently used branch as well.
+git switch -c branchname: to create a new branch and switch to it. 
+git switch branch name: Another command  to change branches
+
+This stuff is a little important and as usual I didn't understand it. Go through branches again. 
+When you switch between the branches, the content in the working repository is also changing. How tf you ask me, idfk. 
+The local and remote branches are again not the same and need to be pushed. 
+
+git switch - : Use hyphen to move to the previous branch.
+git branch -d branchname: deletes the branch
+git push origin feature1: to push to a particular branch in remote repo
+git log graph
+
+Install git graph in vscode
+Go to source control on the left panel in VSCode, there's an option at the top looks kinda like graph, click on it and you can properly visualize the branches in git.
+
+Merge two branches
+To merge into the main branch, you need to move to the main branch and then merge. 
+git switch main //to switch branches
+git merge feature1 //to merge two branches 
+You need to push this to remote after you do this to have changes
+
+git pull origin main //to pull the updated code from the remote repo
+
+************************************************************************************************************************************************************
+
+steps: from creating a new local repo and adding it to the github
+git init
+git add .
+git commit -m "message"
+git branch -M main //you can start here if the local repo already has the commits
+git remote add origin link
+git push -u origin main
+
+ 
+
+
+
+
+

@@ -1,0 +1,2232 @@
+Java notes
+
+length of arrays - array.length
+Arrays.fill(arr, 1);
+
+-------- Array List -----------
+import java.util.ArrayList;
+
+List<Integer> numbers = new ArrayList<>();
+numbers.add() -> append
+numbers.add(indx,value) -> insert
+numbers.get(index) -> get value at index
+numbers.set(index, value) -> set value at a index
+numbers.remove(index) -> delete at index
+numbers.clear() -> remove all
+numbers.size -> length
+nums.addAll(anotherarraylist);
+
+--------Sort ArrayList ---------
+import java.util.Collections;
+
+Collections.sort(numbers);
+
+
+---------Sort Array------------
+Arrays.sort(numbers);  //its Arrays not array
+
+
+-----------HashMap------------
+import java.util.HashMap
+
+HashMap<Integer, String> h = new HashMap<>();
+h.put(key, value);
+System.out.println(h.get(key));
+h.get(key);
+h.remove(key);
+h.containsKey(key); //check if a key is present in the hashmap
+h.containsValue(value);
+h.size();
+to traverse is a hashmap, use the iterator interface. Not just hashmap but any collections. It begins with .entry() function and .next() to move further.
+*** imp ***
+Map.Entry<>
+h.entrySet()
+*** imp ***
+for(Map.Entry<String, Integer> e : h.entrySet()){
+e.getkey();
+e.getValue();
+}
+h.clear();
+h.clone();
+h.isEmpty();
+h.values() // returns values of the hashmap
+h.keySet()
+h.computeIfAbsent(key, k -> new ArrayList<>()) //will return the value for the key or will compute the function(2nd parameter) and add the value to the key in hashmap and returns it too.
+g.getOrDefault(x, 0);
+
+
+------Equality-------
+==
+.equals();
+
+to compare equality of two charArrays,
+Arrays.equals(car1, car2);
+
+
+------------HashSet-------------
+HashSet<Integer> hs = new HashSet<>();
+hs.add(value);
+hs.clear();
+hs.size();
+hs.remove();
+hs.contains();
+hs.isEmpty();
+hs.clone();
+
+use iterator or foreach loop to traverse in a hashset
+
+
+
+-------Iterator----------
+
+ArrayList<Integer> a = new ArrayList<>();
+Iterator<Integer> itr= a.iterator();
+itr.hasnext();
+itr.next();
+
+
+
+----------User input--------------
+
+---------Scanner Class----------
+import java.util.Scanner;
+
+Scanner sc = new Scanner(System.in);
+sc.nextLine();
+nextBoolean();
+nextByte();
+nextDouble();
+nextFloat();
+nextInt();
+nextLine();
+nextLong();
+nextShort();
+
+
+-----------BufferedReader Class---------------
+import java.io.BufferedReader;
+
+
+-------------Strings----------------
+it is immutable
+use StringBuffer or StringBuilder to have mutable strings
+String s = "Hello World!";
+String s = new String("Hello World!");
+s1 = s.concat(string2); // this needs to be assigned to another string if you want to save the output since strings are immutable, this line only returns a new string but doesn't modify the previous string s
+s.length();
+s.toUpperCase();
+s.substring(idx1, idx2);
+s.charAt(idx);
+s.substring(idx1); //string from idx1 to the end
+s.indexOf(string);
+s.indexOf(string, index); //find index of the substring in the resultant string from the index to the end
+s.lastIndexOs(s);
+s.equals(string);
+s.equalsIgnoreCase(string);
+s.trim() //whitespaces at both ends
+s.replace(char1, char2);
+s.contains(string);
+s.startsWith();
+Character.isLetterOrDigit(s.charAt(i));
+Character.toLowerCase(s.charAt(i));
+
+
+------------convert string to array-----------
+String s = new String("Hello World!");
+char[] ar = s.toCharArray();
+
+----------type casting--------------
+(int) s
+
+
+---------------String Builder---------------
+//it is a mutable class unlike a regular string
+StringBuilder s = new StringBuilder(initial string if any);
+s.append(character);
+s.toString(); //since stringbuilder object isn't compatible with all java apis use toString
+s.insert(index, string);
+s.replace(0, 5, string); //replaces the substring at s[0:5] with the string given
+s.delete(8, 14); //delete the substring
+s.reverse();
+
+-------------------Arrays class-------------- //not as important
+Arrays.asList(); //converts an array into a list. When asList() is used with primitive arrays, it shows the memory reference of the array instead of the list contents.
+Arrays.binarySearch(array, key); //returns index
+Arrays.binarySearch(array, fromidx, toidx, key, Comparator);
+Arrays.compare(array1, array2); //returns the difference
+Arrays.sort(arr);
+Arrays.equals();
+Arrays.toString(arr);
+Arrays.fill(arr, fillValue);
+
+
+
+---------------Streams--------------------
+
+Stream<List<String>> s = listname.stream();
+s.flatMap(List::stream);
+s.filter(str->str.startsWith("S"));
+s.map(String::toUpperCase)
+s.distinct();
+s.sorted();
+s.peek(); //not very understandable
+s.collect(Collectors.toList());
+
+
+_______________________________________________________________Telusko course stuff____________________________________________________________
+finename.javac -> to compile java file. This creates .class file which is a byte file.
+JVM runs the java code which is compiled by a compiler. Java is platform independent because of JVM which actually is platform dependent.
+JRE -> JVM part of jre. JRE = JVM + other libraries
+JDK -> JRE -> JVM - didn't really understand
+variable - temporary storage during processing unlike database that can hold values
+Java - strongly typed language - it specifies datatype when a variable is created.
+
+data types
+-primitive - integer(byte, short, int, long), float(float, double), character, boolean
+
+when using float, you need to mention 'f' at the end. float num = 5.6f;
+At the end of long, you need to mention 'l'. long l = 238746l;
+java follows unicode not ascii. Char only accepts single quotes.
+Boolean only accepts true or false, not 1, 0.
+to assign binary numbers for integers, use 0b10100011
+to assign hexadecimal numbers for integers, use 0x342123
+in integers, you can use underscores during the integer assignment which will be ignores, int a = 100_00_00_00
+you can use e to use epselon or scientific notation of the literal
+can use ++ for characters
+Type conversion:
+(datatype) variable - explicit conversion or casting
+when converting an integer to byte, the integer value % byte value is returned.
+
+Switch case:
+Don't forget to use break.
+The default will be executed at the end. It can be places anywhere within the switch block not always at the end.
+
+Switch(n){
+case 1:
+//
+case 3:
+  //
+default:
+
+}
+Loops:
+while, do while, for, for each
+
+jagged array -> array which contains arrays but the inner array size varies.
+
+Static keywords will stay the same for all the objects of the class. Static variables belong to the class and not to any specific object.
+static block in a class is only called once even if there are multiple objects.
+
+
+every class in java extends super class
+Private, public, static etc
+Private: only accessible within the class not even in other classes within the same package - getters and setters use these
+default: by default, these are accessible within the same class and other classes within the same package.
+protected: Same package or subclasses within other packages. If some class in another package inherits from the class with protected variable, it will be able to access the variable. 
+public: no restrictions. can be accessed from anywhere.
+
+super() to call the parent class constructors
+this() to call the present class constructor
+
+packages
+
+package name;
+
+A folder named the 'packagename' is to be created and the file needs to be inside the folder to be considered as the part of the package.
+
+To use package methods in another file which isn't in the package, you need to import the package.classname
+
+A Java source file (.java file) can contain at most one class (or interface/enum) declared as public. So that class will be the name of the file.
+
+import package.classname;
+.* fir all files in the package
+
+every file in java by default has java.lang.System package imported
+learn access modifiers for packages
+
+use final key word to be make a variable constant and unchangeable.
+final classes can't be extended
+final methods cannot be overwritten
+
+== will only check for the object reference is equal in case of comparing objects
+.equals() is by defualt the same as the == but .equals() needs to be overwritten in the class for it to be used logically.
+You can generate .equals() using hashcode something directly -> look inot this
+
+upcasting and downcasting in inheritance
+
+Java isn't 100% object oriented which is partly because of the premitibe datatypes.
+
+Although the premitive datatypes do not have a class of their own, they have a wrapper class for them.
+
+Wrapper classes
+int -> Integer
+char -> Character
+double -> Double
+
+autoboxing, unboxing -> look into them
+
+Autoboxing: """int primitiveInt = 100;
+
+// Autoboxing occurs here:
+// The compiler converts 'primitiveInt' (int) into an 'Integer' object
+Integer wrapperObject = primitiveInt; 
+
+// Common use case: Adding primitives to a Collection
+List<Integer> list = new ArrayList<>();
+list.add(10); // Autoboxing: 10 (int) is converted to new Integer(10)"""
+
+Unboxing: """Integer wrapperObject = 50; // Autoboxing already occurred here
+
+// Unboxing occurs here:
+// The compiler converts 'wrapperObject' (Integer) into a primitive 'int'
+int primitiveInt = wrapperObject; 
+
+// Common use case: Arithmetic operations
+Integer a = 5; // Autoboxing
+int sum = a + 2; // Unboxing: a (Integer) is converted to 5 (int) before addition."""
+ 
+abstract method can only be in an abstract class
+abstract methods do not have any implementation of their own but they are implemented in their child class.
+you can't create an object for an abstract class
+
+Abstract is basically like a concept not exactly a real thing. for example a car is an abstract concept when there are types in it. These types of cars like a convertible or automatic are actual cars that extend the abstract car class can have actual objects instead of a theoretical concept.
+whatever extends an abstract class needs to be able to implement all the abstract methods in the class or else, make the child class an abstract class too.
+
+class inside another class
+When you create an object for the outer class, the inner class wont be available to the object.
+The inner class can only be accessed using the outer class.-> look into creating such objects
+
+Anonymous classes where your only use case for a class is to use it in a single object to overwrite by extending another class. In such case, you create an anonymouse class for the parent class and this object is going to rewrite the implementation of the child class.
+
+all the variables in the interfaces are by default final and static.
+
+
+enum works similar to that of enums in c.
+
+enum Status{
+Running, Failed, Pending, Success;
+}
+
+psvm{
+Status s = Status.Running;
+}
+
+use s.ordinal() to get the numerical value of the value in the enum.
+
+use .values() method to get all the enum values in an array
+
+you can give the objects in an enum properties and these properties are then to be assigned to the objects using a constructor. These constructors are supposed to be private since the objects are created in the enum class itself and are used within the class.
+
+Enums can have functions similar to a class.
+
+annotations - are used to give compiler some extra data. Doesn't change the way the code works just used to debug most times.
+@Override
+
+types of interfaces - normal, functional/sam(single method only), marker(no methods)
+
+functional interfaces are used to create anonymous objects or classes.
+
+lambda expressions used to shorten the code in case of using a functional interfaces and creating anonymous objects.
+It works only for functional interfaces.
+A obj = (parameters) -> {some code};
+here A is a functional interface.
+in lambda functions, you don't have to mention the data type of the parameters.
+if the function in the interface has a non void function and you want to return something in the anonymous method, you don't even have to mention the key word return.
+
+Errors
+
+compile time error, runtime error, logical error
+compile time error - compiler shows you where you went wrong. Usually a syntactic error.
+logical error - unexpected output because something is wrong in the ccode logic
+run time error - error that weren't caught during compilation. ex when a file that is required exists during compilation and is now in a different location.
+
+Exceptions are runtime errors
+
+try{
+}
+catch(Exception e){  //or it can be (ArithmeticException e)
+}
+finally{
+}
+
+write the default Exception e catch block at the end cause it is the parent class for all the other exceptions.
+Throwable class is the parent for exception class itself. It's the super most class if you can call it that lol. Why am I so stupid? Whyyyyy?
+
+you can throw exceptions wherever you want in a try block.
+These exceptions that you throw do not have to be custom, you can throw inbuilt exceptions too.
+
+Try{
+if(age < 10){
+throw new ArithmeticException("message that is going to be printed if the exception occurs");
+}
+}
+
+to create custom exception, you need to create a class with the name of exception and extend Exception class or any other exceptionclasses like RuntimeException etc
+
+
+class myexception extends Exception{
+public myexception(String string){
+super(string);
+}
+}
+
+throw statement doesn't have to be in a try block but we need to make sure it is being handled by a try statement by using ducking in functions, to do this, we need to mention when creating the function itself.
+
+public void show() throws ClassNotFoundException{
+}
+
+In Java, Class.forName() is a static method of the java.lang.Class class. It is used to dynamically load a class into the Java Virtual Machine (JVM) at runtime.
+
+there are checked and unchecked exceptions. Checked exceptions are compulsory to be handled that don't let it be complied otherwise. They give a red underline when coding.
+
+print - System.out.println();
+input -
+-System.in.read(); //this reads the ascii value for the characters that are typed into the input stream. It only takes one character at a time.
+
+-BufferedReader bf = new BufferedReader(null) //in package java.io.IOException this class constructor takes an argument while initialisation. This argument is an object of InputStream class.
+-InputStreamReader isr = new InputStreamReader(System.in) // this again needs an object of InputStream which usually is System.in
+-BufferedReader class helps you read each line from the input stream, to read each line, there id method .readLine() but this returns a string, to return an integer in such case, use Integer.parseInt(bf.readLine());
+-BufferedReader can take input from anywhere not just from the keyboard, from a file, network etc and that needs to be mentioned when creating the InputStreamReader object.
+-At the end good practice is to use bf.close() to close any files you have opened during the buffered reader lifetime.
+
+-Scanner sc = new Scanner(System.in);
+ 
+I FINALLY understand what finally is used for. Finally is used to make the lines after a line in try block that is likely to throw an exception to be run anyways. Oh My God, how did i miss this. It makes so much sense.
+
+
+THREADSSSS
+to create threads, create a class that extends Thread class.
+If you want to start a new thread of the class, create an object and do obj.start().
+Other way to create a thread is by implementing runnable interface.
+The thread execution starts at the class run method that needs to be overwritten in the class for both the methods.
+You can assign priority to a thread, 10 being the highest and 1 being the least. 5 is the default priority set to random threads.
+obj.getPriority()
+obj.setPriority(Thread.MIN_PRIORITY) // .MAX_PRIORITY, .NORM_PRIORITY
+Thread.sleep(milliseconds);
+sleep throws an InterruptedException. It needs to be put in a try catch block for that reason.
+In the second method where you implement runnable interface, to create the threads, you do the following
+-create an obj to the class that implements runnable and needs to run as a thread as an object of Runnable. ex Runnable obj = new A();
+-Then create a thread object and give the runnable obj as parameter. ex Thread t1 = new Thread(obj1);
+-then use t1.start() like you did before
+To avoid mutation of data that shouldn't be mutated, you need to use thread safe which ensures only one thread can work with some resource at a given time. To do this, use synchronised in the function declaration.
+eg: public synchronized void increment(){} now not more than one thread can access the function at the same time.
+If you need one thread to end before the rest of the process runs, you need to use the t.join(); method //.join() throws some exception
+
+Thread life cycle:
+New -> start()
+Runnable -> run() goes to running or dead from here
+running -> sleep() wait() goes to runnable notify() or dead from here
+dead -> stop()
+
+Collection API
+Collection
+Collections
+
+In collections, it isn't always required but recommended to mention the data type of the data being stored in it using generics which are in <>
+
+treeset is like hashset but is sorted
+iterator is the parent of collections class. so a iterator object can be made for any of the collections and can be traversed using the iterator object, hasnext(), next().
+
+hashtable is a synchronised hashmap
+
+Collections.sort(nums); //to sort any collection
+
+to sort with your own logic, you gotta create a comparator object and give it to the sort
+in comparator, if you return 1 it means we need to swap if -1 returned, we don't need to swap. compare function needs to be overwritten in the anonymous object or class.
+Comparator<Integer> com = new Comparator<>(){
+public int compare(Integer i, Integer j){ //here we use Integer not int cause that's what we mentioned in object initialisation in the generics
+if(i % 10 > j % 10){
+return 1;}
+else
+return -1;
+}
+}
+Collections.sort(nums, com);
+
+we don't need a comparable when dealing with just the integers class because Integer wrapper class implements comparable and overwrites compare function in the class definition.
+We can do something similar with other classes in java if you wish to sort them without having to create a comparable object and sending the param with sort function. For this, you gotta make the class that needs sorting implement Comparable and overwrite compareTo function similarly.
+
+Another way to create a list:
+List<Integer> nums = Arrays.asList(1, 2, 4, 3, 4);
+
+nums.forEach(n -> System.out.println(n)); //prints each element in the list
+
+Stream API
+Stream<Integer> s1 = nums.stream();
+Stream<Integer> s2 = s1.filter(n -> n%2);
+Stream<Integer> s3 = s2.map(n -> n*2);
+//s3.forEach(n -> System.out.println(n));
+int result = s3.reduce((a, b) -> a + b);
+
+or
+int result = nums.stream()
+ 	.filter(n -> n % 2 == 0)
+ 	.map(n -> n * 2)
+ 	.reduce((a, b) -> a + b);
+System.out.println(result);
+
+.sorted() another  function by stream api
+
+LVTI - local variable typed interface
+it is the var keyword that helps declaring a variable without having to mention it's data type. It needs you to assign the value to the variable while declaration. null declaration isn't possible. This is only available for local variables.
+
+ex: var nums = new ArrayList();
+
+var isn't a restricted key word
+var nums = new int[10];
+
+sealed class:
+not all classes will be able to inherit from the sealed class. The subclasses need to either be a sealed or final classes. Another key word non-sealed can be used to make sure the subclass can be further extended.
+
+sealed class A permits B, C{ //only B and C can inherit A
+}
+
+
+--------------------------::JUNIT5::--------------------------------
+
+unit testing is testing that is done by the software developers itself and before the completion of development unlike regular testing done by testers and post development.
+API used for JUnit5 is Jupiter API
+
+Maven project:
+You can directly create a -new > Maven Project- in Eclipse.
+group id is similar to package name like com.something.something
+It will give you various folders and files in it file structure
+src/main/java - has the source code
+src/test/java - has the test code
+pom.xml has all the version and other meta data about the project. You can add your dependencies for your project here and they will be automatically be downloaded by maven. The tag used for it is <dependencies></dependencies>.
+To find what to add in these pom.xml <dependency> tag, you need to go to the mvn repositories website and find the code for it there. ex search fir JUnit in the website and it provides you the name, version etc details to be added directly.
+
+In eclipse to create a file, right click on the folder> new >you'll have options like package, class, interface, Enum etc.
+Similarly, in test folder, you'll have JUnit test case file as an options in new.
+after selecting new JUnit test case, select class under test. After you create the testcase with class and package given, you'll then have a java file with code written already. This code can be modified to your liking.
+
+You can directly create a JUnit test for a class from the src file by right clicking on it and selecting JUnit test. This creates a file int he test folder like above.
+
+assertEquals(expected, real);
+
+@Test annotation:
+
+ex code:
+import org.junit.jupiter.api.Test; // For JUnit 5
+import static org.junit.jupiter.api.Assertions.*; // For assertion methods
+
+public class CalculatorTest {
+
+    @Test // Marks this method as a test method
+    void testAdd() {
+        Calculator calculator = new Calculator();
+        int expected = 5;
+        int actual = calculator.add(2, 3);
+        assertEquals(expected, actual, "The addition result should be 5");
+    }
+
+@Test - applied over methods to mark them as tests and these are the methods that the frame work runs similar to main method.
+- present in org.junit.jupiter.api package
+- the method with test annotation can be public, protected or default
+
+assertion methods are used to compare expected to actual output.
+They are present in org.junit.jupiter.api.Assertions
+assertEquals(), assertTrue(), assertFalse, assertNull, assertNotNull, assertSame. assertNotSame(), assertArrayEquals(), assertThrows()
+
+test driven development
+
+use maven-surefire-plugin to run the test files independent of the eclipse ide, otherwise you know how to run the test... I hope
+
+Supplier:
+it is a functional interface. Using this, your 3rd argument in the assertion methods which is used to print a message won't be evaluated unless the assertion fails.
+assertEquald(25, shape.computeSquareArea(5), ()->"Area of circle calculation is wrong");
+
+
+assertArrayEquals(): no of ele is same, data is same, order is same.
+
+To do exception assetion where you want the test case to fail if some unit isn't raising an exception, just use the fail method in try.
+try{
+//code lines
+fail(); //last line in try
+}
+you can do this using assertThrows:
+assertThrows(NullPointerException.class, () -> call the unit method); //second arg is supplier
+
+
+assertTimeout(Duration.ofMillis(10), supplier); //fails the testcase if the unit takes more than the duration mentioned to execute.
+In JUnit4 to do the same as this, we can do it along with the annotation without using the function
+@Test(timeout=100) //here the units are milli seconds
+
+If you wanna run a code before @test codes in a JUnit Test file, you can write an method with the annotation @BeforeEach. This runs before running any and all @tests.
+It's @Before for JUnit4.
+
+Similarly there is @AfterEach annotation. You can guess what that does.
+
+@BeforeAll @AfterAll -> needs to be a static method. It is executed only once before or after all the tests.
+
+You can also change the behaviour of the test instance. I didn't bother to try and understand that part. Sorry future me.
+
+----------------------::JDBC - Telusko::---------------------------
+
+JDBC - Java Database connectivity
+steps:
+1. import package - import the package java.sql.*
+2. load and register driver - "com.mysql.jdbc.Driver" We need to load this pakage and this package isn't found in the language itself.
+download mysql-Connector-jar from maven repository preferably.
+In eclipse, go to project directory, right click> build path> configure build path> add external jars.
+Class.forname("com.mysql.jdbc.Driver);
+3. establish the connection - create an object of Connection interface
+Connection con = DriverManager.getConnection("url", "username", "password");
+4. create the statement - create an object of Statement interface. statement, prepared statement, callable statement.
+Statement st = con.CreateStatement();
+5. execute the query result rs = st.executeQuery("Select * from students");
+6. process result rs.next(), rs.getIn(column number)
+7. close st.close(), con.close()
+
+
+import java.sql.*; //1. import
+
+public class DemoClass
+{
+public static void main(String[] args) throws Exception
+{
+Class.forName("com.mysql.jdbc.Driver");//2. load register: this line might throw exception so, make sure to add that in fn. It runs a static method in that class which loads the class.
+Connection con = DriverManager.getConnection(url, username, password); //3. establish connection
+Statement st = con.createStatement(); //4. create statement
+ResultSet rs = st.executeQuery(query); //5. execute the query
+rs.next(); //6. process the result
+String userData;
+while (rs.next()){
+userData += rs.getInt("username") + "" + rs.getString(2) + "\n";
+}
+st.close(); //7. close the statement and connection
+con.close(); 
+}
+}
+
+executeQuery only works for query language
+executeUpdate returns number of rows effected - to insert or update data
+Instead of Statement interface, you can also use PreparedStatement if you're want the values in the query to be dynamic and not fixed. In the query string, you can use ? in place of values that are dynamic. After the statement preperaion, you can set the ? values with st.setInt(1, value);
+PreparedStatement st = con.preparedStatement(query);
+st.setInt(1, username);
+st.setString(2, userId);
+If you pass the query in the prepareStatement, you shouldn't use the query again in the execute statement.
+
+Class.forName("classname") -> This statement is used to run the plain static method of the classname class.
+
+-------------------::Servlet and JSP::---------------------
+When client requests server for a page, if the server doesn't have that requested page which is dynamic in nature, it goes to a helper application known as web container. eg: tomcat, glassfish, websphere. These web containers, further go to servlets to get their pages.
+Inside your container, we have a special file called Deployement Descriptor "web.xml". It will mention which servlet to call.
+web.xml has two tags. One is servlet tag and the other is servlet mapping tag. In servlet tag, you mention the Servlet class name and in the servlet mapping tag, you mention servlet url pattern.
+Servlet is a normal class which extends HttpServlet class. It can take request from the server, process it and give out responses. Response is in the form of html, xml, json etc.
+We can use annotations on servlets to avoid using xml. This is a feature after servlet3.0.
+
+Web INF folder in the project directly has the web.xml file in eclipse dynamic project.
+Java code found in Java Resources > src
+
+You have tomcat downloaded and the download is in the downloads. You might need it for path. 
+
+Any type of file can be created just by right clicking on the project directory.
+We find the html documents in the WEB-INF folder.
+
+<form action = "something"> the data from the form is sent to the something. If it is a URL, post method is done at the url 
+action: points to whichever backend route your framework handles 
+
+Servlet: rightclick> new> class // like any regular class
+The class needs to extend HttpServlet
+You'll deal with request and response while working on a servlet methods eg:
+public void service(HttpServletRequest req, HttpServletResponse res){
+int i = Integer.parseInt(req.getParameter("num1"));
+int j ...
+PrintWriter out = res.getWriter(); //throws exception
+out.println("whatever needs to be printed in the html");
+}
+
+HttpServletRequest, HttpServletResponse, to get request and response 
+PrintWriter object is used to send html or test back to the client. It has methods like print, println and others. It throws an exception though.
+
+The function in the servlet needs to be called service or a two more keywords to be able to be called
+
+
+To use the servlets, the html should know where to find the code for that action. To do that we need to configure the web.xml file. Here we use the <servlet> and <servlet-mapping> tags in which we mention what file has what and what class to consider. 
+
+eg:
+<servlet>
+<servlet-name>abc</servlet-name> //nickname we give to the servlet
+<servlet-class>com.package.name.servletname</servlet-class>
+<servlet>
+<servlet-mapping>
+<servlet-name>abc</servlet-name>
+<url-pattern>/add</url-pattern> //the url which triggers the servlet eg: /add. On typing this in the browser with the required parameters, the servlet is triggered.
+</servlet-mapping>
+
+All that above stuff is supposed to be inside the web-app tag
+
+Query string is seen in the url with all the parameters sent in the request 
+
+I wasted good 20 minutes of my time debugging when all I had to do was run and restart the server again. I hope the future me wont make such embarrassing mistakes. 
+
+HTTP
+- by default https considers get request if nothing is mentioned in the html
+- if we explicitly mention post as method, the url doesn't have the query string.
+
+The service method in a servlet gives two parameters for req and res namely HttpServletRequest req, HttpServletResponse res
+
+If you don't need both the parameters, you can use doget or dopost.
+dopost only works with post request viceversa. Good for security purposes. 
+
+Calling servlet from another servlet
+We can do this using two methods
+first is using request dispatcher
+RequestDispatcher rd = new getRequestDispatcher(other servlet path)
+rd.forward(req, res); //req and res are request and response attributes of the service method
+to send more attributes to the other servlet that you're going to set them in the req attribute itself.
+req.setAttribute(name, object)
+There is a difference between an attribute and a parameter. We use getParameter - used to read form data sent from client to the server. Returns a string.
+getAttribute - used to read data sent between servlets in the server. Returns an object.
+
+Learn more about post and get, request and response.
+
+All the above is that easy because of the tomcat server. You can do a little reading on it when you're free.
+
+In request dispatcher, the client doesn't know that they have been redirected to another server. 
+To know that they have been redirected, we need to use a method called sendredirect().
+When using the requestdispatcher, the server uses the same request object and send it to the other server without the client's knowledge and the second server returns the response back to the client.
+When using the sendredirect(), the server tells the client to go to another server. Then the client sends another request to the second server and get the response.
+
+In case of sendredirect(), if you need to send attrubutes from server1 to server2, you need to manage sessions. 
+
+you used sendredirect as a response to the client
+res.sendRedirect("server2");
+This won't sent the req and res objects to the other server, to use the data, you can change the url and send data.
+eg: localhost:8080/DemoApp/server2 and add ?k=12 at the end as
+localhost:8080/DemoApp/server2?k=12
+This allows the server two to use the k = 12 data attribute.
+
+If you wish to send the data without having to change the url evertime, you can change it in the sendRedirect itself. 
+res.sendRedirect("server2?k=12");
+This comes under url rewriting
+
+Browser creates a session everytime we do something there. We can save the data in the session itself if we don't want to manipulate or rewrite the url.
+
+HttpSession session = req.getSession(); //create session object
+session.setAttribute("k", k); //set attributes to save data in session
+session.getAttribute("k"); //get attributes from session
+session.removeAttribute("k"); //remove attributes from  session
+
+If you're using session, it's better not to use any printwriter objects since this might break the thing and make it behave unpredictably
+
+Another way is to use cookies
+Cookie cookie = new Cookie("k", k + ""); //create cookie object, both the parameters need to be strings 
+res.addCookie(cookie);//add the cookie to the response
+res.sendRedirect("sq");
+
+in another servlet
+Cookie cookies[] = res.getCookies();//to fetch cookie it returns an array
+for(Cookie c: cookies){ //to get the cookies we have to ieterate int he whole array
+if(c.getName().equals('k')
+k = c.getValue();
+}
+
+Servlet config and servlet context:
+
+you can give context for servlet to use in the servlet by mentioning it in the web.xml file.
+the servlet context is shared by all the servlets by default
+<context-param>
+<param-name>Phone</param-name>
+<param-value>Navin</param-value>
+<context-param>
+
+to use it:
+ServletContext ctx = getServletContext(); //you're calling this because the servlet classes are extended from HttpServlet class and can do it.
+String ste = ctx.getInitParameter("Phone"); //to get the values
+
+If you want the data to be specific to the servlet, you can do it by using servletconfig within the servlet tag and not outside it 
+<servlet>
+<servlet-name>...
+<servlet-class>...
+<init-param>
+<param-name>Phone</param-name>
+<param-value>Navin</param-value>
+</init-parma>
+</servlet>
+
+you can fetch the data the same way as servletcontext but instead of using context, you use servlet config.
+
+Servlet annotation configuration:
+you can skip the web.xml file all together and just use the annotation to let the client access the servlets 
+@WebServlet("/nameyouwishtogiveaspath")
+this annotation goes over the class name not the method name
+
+
+-------JSP------
+you can send the html in the printwriter to make the html be rendered. We use JSP to avoid that.
+
+JSP - Java Server Pages
+allows you to write java code in html.
+you can create jsp file with rightclick>new>jsp file
+
+JSP gives you request and response objects as default while in servlets, you get them as method parameters
+
+The java code in JSP needs to be written in <% %> tags
+The code within that tag is called as sciptlet
+
+Tomcat is a servlet container and can only run servlets and not jsp. JSP code is converted to servlet later.  
+
+Tomcat converts the jsp file java code into a servlet where it creates a servlet called filename + "jsp". It put all the java code within <%> tags into the service method. 
+If you wish to write the code outside the service method in the servlet, as an instance variable, method etc, you have to use another tag <%!  %>. This code is called declaration.
+For importing in JSP, you use <%@page import = "java.util.bnn" %> it is called directive.
+To print without the out method<%= ujnsk %>. It is called the expression.  
+
+You can view the servlet converted file of jsp in ides like netbeans.c
+
+JSP Tags 
+Scriptlet <%  %>
+Declaration <%!  %>
+Directive <%@page import = ""%>
+Expression <%= %>
+
+JSP Directives 
+@page - import package
+@include - to use another jsp page in this page 
+@taglib - library of tags for html
+
+@page 
+<%@page attribute="value" attribute="value" %>
+
+attributes can be:
+language = 'scripting language' //default is java
+extends = 'className' 
+import = 'importList' //only attribute that can be used multiple times 
+session = 'true|false'
+autoFlush = 'true|false'
+contentType = "ctinfo"
+errorPage = "error_url"
+isErrorpage = "True|false"
+info = "information"
+isELIgnored - "true|false"
+isThreadSafe = "true|false"
+
+@include
+To include other jsp files in this jsp file. eg: footer and header in different files can be included here.
+
+<%@ include file = "filename" %>
+
+@Taglib
+to use other external html tags
+<%@ taglib uri = "uri" prefix = "fx" %>
+
+Implicit objects in JSP
+objects that are provided for the jsp to use:
+Request (HttpServletRequest)
+Response (HttpServletResponse)
+PageContext (PageContext)
+Out (JspWriter) ~ PrintWriter object
+Session (HttpSession)
+Application (ServletContext)
+Config (ServletConfig)
+
+PageContext is used to set and get attribute and values 
+scope is in the same page unlike session unless you mention it
+pageContext.setAttribute("name", "navin", Pagecontext.SESSION_SCOPE);
+
+Exception handling in JSP
+
+similar to any java page if you want it to but it isn't a good practice
+
+you mention the error page in the page directive with file name given 
+eg: errorPage = "error.jsp"
+So, when whatever goes wrong in the servlet, it goes to the error page
+
+In the error page jsp, you mention it is an error page with isErrorPage = "true"
+
+It will give you implicit object like exception to be printed directly 
+
+<%= exception.getMessage() %>
+
+--------JDBC in JSP---------
+You can create a mavin project where the jars are added automatically or we can create a dynamic web page where we manually add the jars.
+
+add the database to the libraries by downloading it from maven repository.
+
+It is almost the same as regular use of jdbc.
+
+Download and install a database system to work with and practice this step.
+
+---------MVC using servlet and JSP------------
+
+Servlet works faster than JSP and it is recommended to use servlets over JSP for business logic
+
+JSP is best for creating the view and not the logic. It can create dynamic content.
+
+View: is what the client sees.
+model: is the data sent to the view to be displayed
+controller: is what send the model as an object to the view and calls the appropriate views. 
+
+Controller: servlet
+View: JSP
+Model: plain old java object (pojo)
+
+--------JSTL--------
+
+JavaServerPages Standard Tag Library 
+You can use expression language in JSTL
+expression language: ${attribute name} you get the value. This can be used in regular jsp. 
+
+You have custom tags present in tstl. It needs to be downloaded in the libraries. 
+
+<%@taglib prefix="c" uri = "location" %>
+<c:out value = "Hello World ${label}">
+
+You need to get the tags by first downloading the library, using the taglib derivative to get the desired prefix and then use the prefixed tags to do that particular tasks.
+
+to use objects in jsp, you need beans. You can create beans to a class by right click, create getters and setters. Only this way you can use the object variable in the jsp files. Can't use object variables like regular ones.
+
+You can create a tostring method to print the object without object reference but with it's attributes. In regular java also. 
+
+<c:forEach> a tag used for loops in jstl
+<c:forEach items = "${students}" var = "s">
+</c:forEach>
+
+sql tags in jstl
+<%@taglib uri = "httpjjk" prefix = "sql">
+
+<sql:setDataSource vat = "db" driver = "driver" url = "" user = "" password"">
+
+<sql:query var = "rs" dataSourse = "${db}"> select * from gadgets</sql:query> 
+
+To be able to do this, you need to add the MySQL server. MySQL connector/j needs to be downloaded and placed in the lib folder.
+
+</c:forEach items = "${rs.rows}" var = "gadget">
+<c:out value = "${gadget.gid}"></c:out>
+</c:forEach>
+
+jstl function tags------
+<%@ taglib prefix = "fn" uri = "" %>
+
+<c:set var = "str" value = "Naveen Reddy is a Java Trainer"/>
+Length : ${fn:length(str)}
+
+These don't necessarily have to be inside tags they can be used within expression language
+
+${fn:split(str, '')}
+
+-------------Servlet Filter--------------
+
+If more than one servlet has similar code or implementation for some part of the servlets, we can use filters to only write that repeated 
+
+It can be created by implementing Filter class. right click, new, filter. We can write our logic in init, dofilter, destroy methods. 
+
+There can be a chain of filters before reaching the servlet. All this is taken care of by the web.xml.
+
+FilterConfit similar to servletConfig
+
+
+**while giving path in the form for action, you shouldn't use / because using this would mean you're going to the absolute url not to the servlet name
+
+filter method has request, response and filterhain arguments. 
+Filterchain argument tells the filter which filter to call next. If there is nothing in filter chain, it should call the servlet. 
+
+for the control to be sent back to the servlet or the next filter, you need to write the following line. 
+chain.doFilter(request, response);  
+
+filter sounds very similar to the exception handling but this is more like data validation.
+
+
+-------------Login----------------
+
+To maintain login, you use session management, wherein you check if the user is loggedin in each servlet in the beginning by checking the session data. If the user is not loggedin, you can redirect them to the login page. In login page, if the login is successful, you add the login details to the session. 
+
+It is better to do this on the server side and not on the client side since sometimes browser javascript might be off and this can take advantage of the logic written in the client side.
+
+sessionScope is an implicit object given in jsps to work with.
+
+The logic to make a simple login is pretty simple. Use sessions to do it.
+
+POST request is when a client sends data to a server to create or update resource
+
+HTTP provides caching. 
+
+If you don't want some pages to be cached, you need to mention it in the header of the response.
+response.setHeader("Cache-Control", :no-cache, no-store, must-revalidate");
+
+When you only use sessions to make the login framework, when you logout and then go back using the browser back to the previous page which shouldn't open without the login you'll be able to access it.
+To avoid that from happening, you need to use the cache removing header like the above statement in everypage with that shouldn't be available unless loggedin. 
+
+If you're using a proxy server, use
+response.setHeader("Expires", "0");
+
+Try to do the same after getting a database and getting it to work with the system. I'm just trying to avoid learning at this point.
+
+
+------Servlet, JSP, JDBC, Maven-------
+
+When you're working with a lot of dependencies, you'll face a lot of problems when working with dynamic web project. you'll have to download the jar files and place them in the files. 
+
+Maven gives you all those dependencies when you mention what all are needed.
+
+You mention the dependencies that you need in the pom.xml.
+
+You can go to mvn repository to get the code needed to get the dependencies.
+
+---------File upload in Java Servelet----------
+
+get the common file upload library for which, you can use the maven repositories, pom.xml dependencies. 
+
+A lot of downloading and managing dependencies.
+
+When you're sending files as data, you need to mention encryption type using enctype = "multipart/form-data" in the form tag
+
+<form action = "upload", method = "POST", enctype = "multipart/form-data"> 
+<input type = "file" name = "files" multiple/> add the multiple keyword if you want to be able to upload multiple files.
+</form>
+
+
+ServletFileUpload sf = new ServletFileUpload(new DiskFileItemFactory());
+List<FileItem> multiplies = sf.parseRequest(request);
+for(FleItem item : mutlifiles){
+item.write(new(file("filepath" + item.getName()));
+
+}
+
+Make sure your java package is in java folder and not in resources folder. 
+
+The above code will ake a copy of the uploaded fiel in the given file location.
+
+---------------------Hibernate-----------------
+
+It is an ORM framework (object relational mapping)
+Based on the classes, it defines tables and data. This is used when working with relation data bases and java object data. It is used to connect them. It is a tool used to process data. 
+
+You would use a save(obj) method to save the object as data in rdbms, to use that method, we need a Session. You need to create a SessionFactory object to create sessions in. To create a SessionFactory, you need to create a configuration file. You need to mange transactions as well.
+
+SessionFactory helps you configure the connection with driver name, database url, username, password for which we can use xml, java configuration
+
+We can even use get method to fetch data
+
+You need to make sure eclipse has the hibernate plugin to work properly. You need to mention the details required in an xml file.
+To create the above xml file, right click> new> other, search for hibernate> Hibernate Configuration File(cfg.xml). You need to select and give some date to create the file like the database type, driver class, url, username, password all within a form like interface. 
+
+Configuration con = new Configuration().configure().addAnnotatedClass(Alien.class); //this line will ensure that file we created us used. If you're using the default file name, you don't need to mention or else, mention in the configure("file name"). Alien.class is the class name.
+
+SessionFactory sf = con.buildSessionFactory(); //it is a deprecated method.
+Session session = sf.openSession();
+Transaction tx = session.begintransaction();
+session.save(object)
+tx.commit();
+
+We need to use annotation in the class file that is going to be stored in the database
+@Entity 
+
+Every table in the hibernate should have a primary key. We can do that using annotation in the target class. 
+@Id
+
+Whenever you're trying to save data, you need to ensure ACID properties. To do that, yo uneed to create an object for transaction.
+
+You'll need a table named database.class with the same attributes and properties of the objects for this to work. If you didn't create such a table, you can do it by added something in the xml file to make the hibernate to do that for you.
+
+<property name = "hbm2ddl.auto">update</property> //this line is used in the configuration xml file to tell hibernate to create the table for us. We can use create or update. 
+
+create - this will create a new table everytime the code is run
+update - this create if the table doesn't exist, if it does, it only updates it.
+
+The buildSessionFactory() method is deprecated. In Newer versions, yo use the ServiceRegistry object to create it. 
+
+You can use a property in the xml to see the sql codes.
+<property name = "show_sql">true</property>
+
+
+Annotations that can be used in the class
+@Entity(name = "name you'd wanna give the table") //if you don't want the name of the table to be that of the class. This will chang the entity name along with the class name.
+ 
+If you want to change only the table name, 
+@Entity
+@Table(name = "alien_name")
+
+If you want the name of the column to be different from the instance variable, you can use
+@Column(name = "column name")
+
+If you don't want to share one of the instance variable in the table, 
+@Transient
+above the instance variable you don't want to add in the table
+
+Fetching data using hibernate
+(Classname) session.get(className.class, primarykey); //this uses the where query
+
+To use the get function, you still have to use initiate a class.
+
+embeddable objects
+If you have an instance variable which takes another class object as it's value, you need to use @Embeddable annotator to let the new inner classes variables be recorded int he database.
+eg: if you have a class with id, name, etc and the variable name takes object of another class named Name. This Name class has instance variables first name, middle name, last name. We need to put the annotation @Embeddable on top of the Name class to create a column for first name, middle and last names. 
+
+Relations-------------------
+It is similar to having an instance variable which refers to another class's object. Look into it. 
+
+You need to use the annotation @OneToMany @ManyToOne @ManyToMany @OneToOne
+
+You need to mention with which variable you have the relation with to make sure not to make another mapping table instead of creating a foreign key relationship.
+@OneToMany(mappedBy = "student")
+
+If you have onetomany, manytomany etc you've got to create a list. 
+
+fetch eager or lazy----------------
+
+In lazy, the query will only fetch the values that are needed. It won't fetch the unused related table columns.
+
+It is by default a lazy fetch but if you want to change it, you need to mention it. 
+@OneToMany(mappedBy = "alien", fetch = FetchType.EAGER)
+
+It fetches with joins if eager is used. 
+-----------------------------------------------
+I have skipped the hibernate part to move over to the web services because I don't have the resources to practice the database stuff and I need to move on now 
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+V
+
+-------------------REST API----------------
+Request Response
+XML JSON
+You will be sending the state of the object but not the object itself. and so 
+REST - Representational state transfer
+C -> Create -> POST
+R -> Read -> GET
+U -> Update -> PUT
+D -> Delete -> DELETE 
+
+REST is just a concept. To implement that, You need some implementation like jersey or spring. 
+
+Jersey
+You need to create a new maven project in eclipse. Search for jersey and select the appropriate mavin project with jersey in it.
+
+project structure
+src> main> java, resources, webapp
+
+webapp>WEB-INF, index.jsp // the index page is just to test and see if you're project is working properly 
+
+target> pom.xml //very important file
+
+In the java file is a package and in the package is a file MyResource.java with a getIt() function
+
+You still have the web.xml file int he web-inf which does all the mapping of servlets.
+
+The url pattern in jersey is by default set to /webapi/*
+
+Create a resource class.
+
+You use the annotation @Path("path") on top of public class in files you want to access using the paths.
+
+On top of the function which is supposed to send the data, you need to mention the method
+@GET
+Along with get annotation, you also need to mention the type of data being sent.
+@Produces(MediaType.Application_XML) //there are various such types inbuilt in the mediatype package
+
+On top of the classes that have the structure for the objects returned, if you want the class instance variables to be sent in xml format, you need to mention the annotation
+@XmlRootElement
+
+If you want to sent multiple objects for get, you can send it in the list format and the xml will be structured accordingly.
+
+mock repository - This is just to see how to work without the database and store temporarily. 
+
+Instead of dao, you can use the word repository in the name of the file with the class in rest.
+
+You can add all the filtering methods in this file. It can be used to add the data to a database, return data for get, return based on queries.
+
+We can paths to the functions themselves too. This path will come after the path of the class.
+
+POSTMAN to test the apis
+Fuk around and fidn out
+
+Path parameters: 
+You need to mention the path for various types of get methods on top of the functions that handles the request. 
+eg: @Path("alian/{id}")
+You can put the variables in the {} 
+To use the path parameters in the function, you need to mention, @PathParam("id") int id, in the function declaration.
+
+@GET
+@Path("alien/{id}")
+@Produces(MediaType.APPLICATION_XML)
+public Alien getAlien(@PathParam("id") int id){
+//
+}
+
+@Product annotation takes multiples paramenter in it. If you want to send a JSON format text, use @Produces(MediaType.APPLICATION_JSON)
+jersey only has xml compatibility built into it, if you want to use json, you need some other dependenicies. 
+
+To send multiple, 
+@Produces({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
+
+Practice JDBC and Rest with postman to get better clarity. JDBC is not used in the class that defines the structure but the class which manipulates the data.
+
+Alien.java - has the class structure
+AlienRepository.java - has connection to database, adds, fetches and manipulates data. 
+AlienResource.java - handles the HTTP requests. It used the AlienRepository to get the data to send. 
+
+Similar to produces, you can use an annotator Consumes on the post requests. 
+@Consumes(MediaType.APPLICATION_XML) //This specifies to only accept xml format of post data. 
+
+PUT - to update data or create new if the resource isn't available.
+@PUT
+The rest is pretty similar to the other requests. In put you can only handle the updating requests of creating a new request. 
+
+DELETE - to delete stuff duhh
+@DELETE
+@Path("alien/{id}") //to know which resource to delete.
+
+All the above is working rest with jersey and now we start to use the spring framework. 
+
+-----------------REST USING SPRINGBOOT FRAMEWORK-----------------------
+
+You can continue to use the eclipse JAVA EE or choose to go with the Spring Tool Suite eclipse STS that is specifically made for spring framework. 
+
+Spring boot is different from spring mvc.
+Springboot doesn't need you to do a lot of configurations.
+
+To create a project, Click on the right top of the ide and use spring perspective by selecting spring (default) in the list of things you see.
+then, new > spring starter project> fill details like name and package> next> select web if you're working with web > next> finish 
+
+Springboot gives you the server to run on that means, you don't have to download the tomcat server. It gves embedded server within the mavin dependencies.
+
+To run, right click on the project> run as springboot app.
+
+You can change the port number from default 8080 to other ports using the applicationproperties file.
+server.port:8081 
+
+Like in jersey where you give path as the annotation in resource, you use the annotation
+@RestController  over the class name
+
+You need to use the annotation requestmapping on top of methods in class with restcontroller. 
+@RequestMapping("/aliens")
+
+We can use @GetMapping if we only want to allow get, @PostMapping etc depending on the request type.
+
+JPA - Java Persistence API //MF skipped this part 
+JPA defines a standard way to manage and persist data between Java objects and relational databases. It provides a set of interfaces and annotations (e.g., @Entity, @Id) that define how object-relational mapping (ORM) should work.
+
+There are multiple vendors that do this for us. Some of them being Hibernate, EclipseLink etc.
+
+As a specification, JPA allows for different implementations to adhere to its standards. This means you can potentially swap out one JPA provider (like Hibernate) for another (like EclipseLink) without significantly changing your application code, as long as both implementations comply with the JPA specification.
+
+Hibernate is an implementation of JPA. It is am ORM tool.
+
+To use JPA in spring app, you need to add mavin repository dependency. 
+Or, if you know while creating the project itself that you'll be using JPA, you can select that along with web in the options while creating the app itself without doing it manually.
+
+There are certain properties that need to be mentioned when connecting to a database at any cost and those are, url, username, password, 
+
+spring.datasource.url = 
+                 .username = 
+                 .password =
+                 .driver-class.name =
+
+All this needs to be mentioned in application properties file. 
+
+You'll need to have the MySQL dependency in your app web.xml file to use all this.
+
+To create a repository(which is a file that is going to be handling the database work and sending the data to the recourse file), we need to extend the CrudRepository<classname of which is going to be considered for database structure, Primarykey data type> 
+
+public interface AlienRepository extends CrudRepository<Alien, Integer> //here you're only creating an interface and not a class but you're still going to be able to create objects of this because of spring boot framework. 
+{
+
+}
+
+In spring framework, you don't have to use the whole new and everything while creating a new object. You can do it using the annotation @Autowired
+
+eg:
+@Autowired
+AlienRepository repo;
+
+repo.findall(); //we don't need to implement this method. We get it from the extended classes. It returns all the data in the database.
+
+On top of the class with the structure, you also need to mention, 
+@Entity 
+like we do in hibernate
+
+@Id
+on top of variable which is a primary key
+
+----------------------SPRING FRAMEWORK----------------------
+
+spring focuses on pojos (plain old java object)
+It has a module for Dependency Injection.
+It has a module for web application.
+It has a module for REST.
+It has a module for Security. 
+It has a module for JPA. 
+
+We only saw a glimpse of spring framework above to learn how to use restful on it.
+We can use a specific IDE made for spring that is spring tool Suite. It is basically built on eclipse, so it isn't that much different in the way we use it.
+
+You can create an application by first creating a maven project, then adding the dependency of spring context in the pom.xml file. The dependencies will be downloaded and you'll have a spring project.
+
+You can create object for nonexisting classes and the error red mark gives us an option to create the class file for it. 
+
+In spring, you don't have to create the objects yourself. You can get spring to do it for you.
+In every spring project with the main file, you have the line SpringApplication.run(FirstprojectApplication.class, args). This line is created by the IDE typically. It has a class with annotation @SpringBootApplication which has the starting point main function.
+To make the framework create an object for you, you give the object a name as
+
+ApplicationContext context = SpringApplication.run(FirstprojectApplication.class, args); //this is done because getbean is a method of applicationcontext.
+Alien obj = contect.getBean(Alien.class);
+
+On top of the Alien class, you'll use the annotation @Component. This tells the spring framework that it is responsible to create the object of alien. 
+
+Spring has all the basic configurations done. You can customise it as required but most of the configuration is taken care of. 
+
+you can also create a project using
+new>spring starter project> add details> next> select all the project dependencies like web, sql, security>next>finish.
+
+We can skip the instantiating part of the objects with new using the 
+@autowire //above the object declaration
+Alien a; 
+
+----BeanFactory----
+
+BeanFactory factory = new XmlBeanFactory(new FileSystemResource("spring.xml"));
+Alien obj = (Alien)factory.getBean("alien");	
+
+To create the file mentioned, you have a direct way to do it using 
+right click> spring bean definition file
+
+You can mention the mappings here for spring to get beans based on the name and class 
+eg:
+ 
+alien -> com.telusko.SpringDemo.Alien is written as
+<bean id = "alien" class = "com.telusko.SpringDemo.Alien"></bean> in the xml file.
+
+Instead of creating the BeanFactory object to getbeans, you can use the applicationcontext as 
+ApplicationContext factory = new ClassPathXmlApplicationContext("spring.xml");
+We need to keep the spring.xml in the classpath.
+
+When you use the above line, without even having to use the getbean method, all the classes in the spring.xml file. 
+
+ApplicationContext is the first line that executes in the spring application, it creates an object for all the classes mentioned in the spring.xml because spring believes it is it's responsibility to create the objects and that we'll be needing them later. 
+It creates a spring Container in which are created the spring beans. 
+
+If you create multiple objects using getbean, you're not exactly creating multiple object with getbean but infact you are pointing to the same object reference.
+
+eg:
+Alien obj1 = (Alien)factory.getBean("alien);
+obj1.age = 15;
+System.out.println(obj1.age);
+Alien obj2 = (Alien)factory.getBean("alien");
+System.out.println("obj2.age);
+
+both the print statements print 15. This shows that they are both pointing to the same reference. So, these beans are called singleton beans. 
+
+in spring.xml, scope of bean by default is singleton i.e.,
+<bean id = "alien" class = "" scope = "singleton"></bean>
+
+You have another scope to use that is prototype. 
+scope = prototype needs to be explicitly mentioned if you want it that way. 
+
+Unlike in singleton, different objects are created everytime a new object is asked to be created. 
+Also in prototype, spring doesn't create an object for all the classes in spring.xml by default if we don't create a object.
+
+In the spring.xml, you can create default values for the object parameters like
+<bean id = "alien" class = "" scope = "singleton">
+<property name = "age" value = "10"></property>
+</bean>
+
+You need to have getters and setter for the above to work.
+
+Reference Attribute
+To have references of a class name to be mentioned in the creating of a bean, you use the id given to the bean as the reference property
+
+<bean id = "alien" class = "" scope = "singleton">
+<property name = "age" value = "10"></property>
+<property name = "Laptop" ref = "laptop"></property>
+</bean>
+<bean id = "laptop" class = ""></bean>
+
+If the class has parameterised constructor, you need to give the constructor-arg
+<constructor-arg name = "" value = "123"></constructor-arg> within the bean. 
+
+Set Injection = property tag
+Consturctor injection = constructor-arg
+
+@Autowire 
+If you have to mention a property whose name and ref are same. That is, if the bean name of the ref class and the name of the property is the same, you can use the autowire attribute to set the value directly. 
+
+eg:<bean id = "" class = "">
+<property name = "laptop" ref = "laptop">
+</bean>
+can be written as:
+<bean id = "" class = "" autowire = "byName">
+
+byName will search for a bean with the same id as the name of the property.
+byType will consider the type of the property and not the name of the property. 
+eg: if an instance variable is 
+computer com; 
+by name would go for the bean with com as the id and by type would go for the bean with the class which is either computer or is of type computer if it is an interface. i.e., it goes for classes which implement the computer interface.
+
+If there are multiple beans which apply for the byType, you need to use the primary as an attribute. This will ensure the bean with primary is considered in a list of possible matches to the autowire bytype. 
+
+If you give autowire and also give a property, the property will be considered and not search for the match for name or type.
+
+eg:
+<bean id = "alien" class = "" autowire = "byType"></bean>
+<bean id = "com" class = "" primary = "true"></bean>
+<bean id = "desktop" class = "">
+
+Here both the com and desktop are of the matching type but since com has the primary attribute, it is considered.
+
+---------Spring boot jdbc------------
+
+Spring boot jdbc provides jdbc template to make it easy.
+
+Repository is responsible to connect to the database. Not just here but in general. That is where comes the naming convention repository.
+
+Generally, you can use all the jdbc steps to connect to the database in the repository but with spring boot, you can use the jdbc template in the repository. You create it as, 
+private jdbcTemplate template;
+
+You can just use the annotation autowired over the setter function for the jdbctemplate instance variable. This will automatically create the object for the variable. 
+
+In other methods in the repository, you can directly use the template object to run queries. 
+
+template.query() //this is for select statements
+template.update() //this is to make any kind of changes, returns the number of rows affected.
+
+you give the string of sql code, the variables in the "?" as the attributes to the template.update() function. 
+
+These will update or query but only to the tables that already exist in the database. Inorder to create the schema, you need to create a schema.sql file in the resources folder of the file structure.
+
+In the schema file, write the sql query to create the table. create table ...
+
+You can also create a file name data.sql where you write the initial data. 
+
+query will give you one row at a time, you need to have an object of rowmapper to be able to handle them.
+for template.query, you give the sql string and the rowmapper object. 
+eg:
+RowMapper<Alien> mapper = new RowMapper<Alien>(){
+public Alien mapRow(ResultSet rs, int rowNum) throws SQLException{
+Alien a = new Alien();
+a.setId(rs.getInt(1));
+...
+return a;
+}
+}
+List<Alien> aliens = template.query(sql, mapper); 
+
+rowMapper bascically tells query method on how to handle the rows given by the resultset and return in appropriate way. 
+
+
+------------------Spring MVC-----------------
+
+Controller - which accepts the request and handles it.
+model - The data.
+view - What the client sees.
+
+When we run the spring project with just a jsp file in the webapp folder, the server won't know which page to start running with when you run the entire project together. It goes for dispatcher for the information. 
+
+You need a java file in the src/main/java folder which would work as a controller. 
+You use the annotation @Controller
+We use the path over the method name which would be executed when the client goes to that particular mentioned path.
+You mention the path in an annotation @RequestMapping("/pathhhh") over the function name in which you specify what needs to happen when the path is opened. 
+this methods will simply return the name of the jsp file to call as string. The dispatcher will then take care of sending it. 
+return "index.jsp" would return that jsp when you go the path specified on top of the method inside the Controller class. 
+But by doing this, we are not opening the web page but we are downloading the entire jsp file. IDK why, we'll see.
+
+This is happening because generally, the jsp files are needed to be converted into the servlets but here in the internal tomcat server, that doesn't happen. YOu need  tomcat jasper for the jsp files to work as expected.
+
+in forms, when you give an action = "add", the action value needs to be a path for requestmapping("add") in the controller and that particular method is then executed. 
+
+eg:
+@Controller
+public class HomeController{
+@RequestMapping("/")
+public String home(){
+return "index.jsp";
+}
+@RequestMapping("add")
+public String add(HttpServletRequest req) //did I mention, you can get the request attributes
+{
+int i = Integer.parseInt(req.gerParameter("num1"));
+int j = Integer.parseInt(req.getParameter("num2"));
+HttpSession session = req.getSession();
+session.setAttribute("num", i + j);
+return "result.jsp";
+}
+}
+
+Spring MVC RequestParan
+You don't need to use the HttpServletRequest. Instead of that, you can use the @RequestParan. If the spring can send you HttpServletRequest, then it can send you the paramaters directly. You don't even need to get the session from the request but can be sent directly as HttpSession session.
+
+eg: public String add(@RequestParam("num1") int i, @RequestParam("num2") int j, HttpSession session){
+session.setAttribute("num", i + j);
+return "result.jsp";
+}
+
+There is such a thing as ModelAndView in spring MVC which makes it so that you don't even need the session attribute, neither do you need to return the jsp name in string. The function can look as the following.
+
+{
+ModelAndView mv = new ModelAndView();
+mv.setViewName("result.jsp");
+mv.addObject("num", i + j);
+return mv;
+}
+
+Here for the above to work, the jsp file needs to be in the webapp folder. we are directly giving the name of the file as the parameter along with the extension .jsp. We can avoid that. 
+
+We can use prefix and suffix to get the access to the files in different folder without mention the file extention name. 
+
+We make the configurations in the applicationproperties page.
+spring.mvc.view.prefix = /views/ //this is to reach the file in different folder
+spring.mvc.view.sufix = .jsp //this is for the extension 
+
+
+Model and modelmap
+
+Instead of setting the view name in the mv.setViewName(""), you can directly set it while creating the object new ModelAndView("result"); 
+
+In the function, if you don;t want to use the modelandview, you can just get the model m or ModelMAp m parameter.  you can use that just to set the data values.
+m.addAttribute("num", num);
+
+What is the need for model attribute?
+
+    @RequestMapping("/submitForm")
+    public String processForm(@ModelAttribute("student") Student student) {
+        // 'student' object is populated with form data
+        // ...
+        return "success";
+    }
+
+By using the model attribute, it will directly add the data into the student and returns it without us doing anything. 
+
+eg:
+@RequestMapping("addAlien")
+public String addAlien(@ModelAttribute Alien a){
+return "result";
+}
+
+This above code will create an object for Alien, populate it's varibales with the form values and also returns it. 
+
+If you want to give a name to the attribute to be used in the frontend, you can use, @ModelAttribute("a1") Alien a. Here a1 is the name for it.
+
+If there is only one attribute, it would give you the same result with or without the @ModelAttribute annotation.
+
+Model attribute at method level.
+
+YOU can create a function in the Controller with the annotation ModelAttribute and this is going to be executed first and then the requestmappings are executed. This function is used to add variables to the model.
+
+@ModelAttribute
+public void modelData(Model m){
+m.addAttribute("name", "Aliens");
+}
+
+-----Only MVC and No Boot------
+
+You create using a mavin project
+You don't get an inbuilt server
+Configurations are done by us heavily
+add spring mvc dependency in the pom.xml
+
+In just a spring MVC project, initially, the request is automatically sent directly to index.jsp in the src>main>webapp. It won't go to the controller/dispatcher like the spring boot project did.
+
+To ensure your project runs a file that we want it to and not the index.jsp file, we need to configure in the web.xml file like we did for the servlet and jsp.
+
+<servlet>
+<servlet-name>telusko</servlet-name>
+<servlet-class>org.springfamework.web.servlet.DispatcherServlet</servlet-class> //here, we're saying the request should go to the dispatcher servlet but how should the server know which is the controller. For his, we need to configure the dispatcher as well.
+</servelt>
+<servlet-mapping>
+<servlet-name>telusko</servlet-name>
+<url-pattern>/</url-pattern> //here, '/' ensures it is the home page
+</servlet-mapping>
+
+We need to create another xml file in teh web-inf folder and inside this, create a beans tag. 
+<beans ......> //.... is the autogenerated stuff
+<ctx:component-scan base package = "com.telusko"></ctx...>
+</beans>
+
+This stuff is pretty confusing and requires you to remember a lot of things. Al of the configuration is done in the new xml file that you created in the beans tag and bean tags. 
+
+For adding prefix and suffix, you create an appropriabe bean which is InternalResourceViewResolver, inside the bean the properties you give are prefix and suffix.
+
+Post mapping in spring boot --------------
+In get method, you pass the data in the url which is something you might not want. You use method = "post" in the form tag to ensure post request and not get request.
+
+Regular @requestMApping("path") will work for both the get and post requests. If you only want to support one method, you can do it as
+@requestMapping(value = "path", method = RequestMethod.POST)
+Or
+You can just change the attribute to @GetMapping and @PostMapping
+
+In these functions, you're always supposed to return the jsp page file name and nothing but that because when you return a string in Controller, it is going to look for that file and render that page.
+
+For get Requests, you can't just return a string but you have to create a page which is going to display the get objects by adding them to model and then return that page.
+
+---------------------Spring ORM--------------------
+
+To add hibernate in spring, you need to add it the dependency in the pom.xml.
+
+For spring to be able to handle it, You would also need spring orm which is Spring Object/Relational Mapping dependency from mvn repository. This is to connect spring and hibernate.
+
+For spring to handle transactions, you'll also need spring Transaction dependency in pom.xml. This is for spring to handle the transactions.
+
+You need MySQL connector or any such connector depending on the need. Use this dependency too.
+
+C3p0 - for pooling or something idk. Dependency from maven. 
+
+In the beans of the xml file we created previously for configuration, you need to add a new bean for spring transaction. - tx
+
+You need a transaction manager that you'll configure in this xml file. You'll need to copy paste a lot of that configuration. Kinda confusing this stuff is. But this is for Spring MVC and not Spring Boot. So ig let's not bother too much.
+
+You can create a dao file that will interact with the data. 
+
+YOu need to make the class with the schema structure accessible. You need to use the annotations @Entity and @Id like in regular hibernate. 
+Like in hibernate, you'll also need a session factory in dao class and get session methods to get the current session to add the data to and fetch it from else where.
+Session.createQuery("from Alien", Alien.Class) -> here the first parameter is the query written in HCL. It uses the Entity/object name and not the table and column names. The second parameter is the data type of what will be returned.
+On top of the method that is doing this, you'll need to add the annotation @Transactional. This makes it so that the traction creation and ending will be done by spring itself.  
+To add into the database
+Session.save(a);
+To get a single row with id
+Session.get(Alien.class, aid);
+
+---------------------------------Spring Data JPA------------------------------------
+
+We're now gonna do it in spring boot. Hopefully this is gonna be a lot easier. 
+
+Get MySQL Connecter dependency
+Get Spring boot data dependency
+
+It is compulsory to add the url and other details for database connection in spring boot even if you're not using it because, in spring boot, the configurations are all made compulsory if mentioned.
+
+Spring.jpa.properties.hibernate.dialect	 = 
+spring.datasource.url = 
+sprigng.datasource.password = 
+
+You create an interface as a repo instead of a dao class. 
+This interface extends another interface JpaRepository<class, Type of primary key>
+
+You need to instantiate the repo in the controller
+
+Add Entity and Id annotations as usual in schema file.
+
+There are a lot of methods in the JPArepository like findall()
+geOne(id)
+save(a)
+
+If you want to query with non primary attribute, the JPARepository doesn't really give you any functions. YOu will have to create a function in the interface for it and spring will create the implementation based on the name given to the function. Amazing isn't it. 
+
+findByAname(String aname) 
+We use Query DSL for it to understand 
+Getby or findBy + Variable name  //for select where equlas query.
+findByAnameOrderByAId(aname)
+findByAnmaeOrderByIdDesc 
+
+If you don't to use the inbuilt method but your own query, You use the @Query annotation. 
+
+@Query("from Alien where aname = :name") //next to the : is the parameter from the function
+List<Alien> find(@Param("name") String aname); //the param name is used in the query above.
+do this in the dao or repo interface. You don't need to give the implementation ofc. 
+
+-------------REST API using SpringBoot------------
+
+In controller, if you want to mention that what you are returning isn't a file name to render but data to show, you need to use an annotation  @ResponseBody over the method name. 
+By default, if you return objects, it is going to be shown in JSON format. Jackson in springboot dependency is responsible to make that happen. 
+If the url has a variable, put them in a {}. You need to mention the variable in the respective method with the @PathVariable annotation. 
+
+@GetMapping("alien/{aid}")
+@ReponseBody
+public Alien getAlien(@PathVariable("aid") int aid)
+{
+Alien alien = repo.findById(aid);
+return alien;
+}
+
+Headers are used to mention specifications in key value pairs. 
+Accept : Application/xml //this says that the post request will only accept xml response. 
+
+By default we only send data in JSON format. TO send the data in XML format, you have a dependency you need to add to pom.xml i.e., Jackson Dataformat XML. This ensure that data can be sent in any format requested. 
+
+If you only wish to send the data in a particular fomat, you can mention that in the GetMapping annotation as 
+
+@GetMapping(path = "", produces = {"application/xml"})
+
+In header, you can mention the type of data you are sending by post method. 
+ContentType : application/json
+
+When getting data from the client, you can either get it from the form which we've seen above but if you wish to get it from the client data directly, you use the annotation @RequestBody to mention that is where we find the variable.
+
+In post, you can also mention the kind of data tge server if willing to accept in the PostMapping using consumes.
+@PostMapping(path = "alien", consumes  = {"application/xml")
+public Alien addAlien(@RequestBody Alien alien){
+repo.save(alien);
+return alien
+}
+
+------------MVC Project-----------
+1. Product management App
+dependencies:
+IDE
+Any database(he used postgres and it's more dashboard based than console based)
+POSTMAN
+
+Product(Entity)
+name
+type
+place
+warranty
+
+-Create class - entity and attributes above
+-create a class to get services - add product, get products, get product with name, search products with name-type-place contains, search products by place, search products by warrenty, stream API
+-create a main class to call the functions
+
+2. Add the same thing into a database.
+-create a class for DB connection
+
+3. Convert the project into a spring project //You can do this from other IDE with downloading a spring initializr and using that folder as a project if you're not able to configure with a mavin project.
+
+4. Use JPA to make it better
+
+5. Create the same project backend with mvc using rest
+
+-------JAVA SpringBoot MongoDB project-------
+
+The project has a home page where there are two options, get hired or hire people.
+Get hired opens a catalog of all the open jobs along with a search function.
+If you want to hire people, you can create a post.
+
+
+----------------Spring AOP-----------------
+
+Spring AOP (Aspect-Oriented Programming) is a module within the Spring Framework that helps separate cross-cutting concerns—like logging, security, and transaction management—from the main business logic.
+
+You might want a log be made everytime a function is called or something happened. You can create a log file with methods in it but how do you call those methods without having to disturb the business logic. 
+
+AOP Terms(look into the documentation)
+Aspect: The class containing the logic for a cross-cutting concern. Eg: the logging class.
+join point: A point in the execution where the advice can be applied.
+Advice: The action to take place on reaching join point.
+
+Aspect and Before Annotations: 
+@Aspect: Use it over class with logging logic.
+You can make spring knows the existence of a class with the help of the annotation @Component over it. This needs to be used along with the aspect annotation.
+@Before: an advice that executes before the execution of the given join point.
+It needs you to give the full name of the package.class.method.
+eg:
+@Before("execution(public * com.telusko.packagename.ckassname.method()")
+
+The actual code wont even know the aspect is doing what it is doing.
+Here the execution is used to mention that the method needs to be called before the execution of a certain method that is mentioned.
+
+Logger---------------
+Create an object for logger
+eg:
+private static final Logger LOGGER = LoggerFactory.getLogger(LoggingAspect.class);
+create the above object as the instance variable, use it in the methods as,
+LOGGER.info("whatever floats your boat");
+
+You can mention what label you want your logs to show in the applicationproperties file as, 
+logging.level.root = info
+logging.file = app.log //to create a file in which you want your logs to be stored.
+
+After Finally-------------------
+
+similar to before, will be executed after the execution of the mentioned method. 
+they are of three types
+After returning
+After throwing
+After (finally)
+After is by default after finally. Which means it will be executed regardless of how the mentioned method executes.
+After throwing executes of the mentioned method throws some kind of error
+After Returning only if the method executes successfully.
+
+---------------Spring Security-----------------
+
+while creating the project, you can do it like usual but you will also find security as an available options which you can select to download the dependencies.
+
+YOU can just manually add the dependency using mavin repository and copying the code into pom.xml.
+
+As soon as you add the security dependency, you will be prompter to a login page everytime to try to access a page. The default username us user and password is shown in the console when you run the application.  
+
+You don't have to create any sessions and all. Spring boot will take care of the entire logging process for you.
+
+
+This is the basic behaviour but you can make configurations. To make the configurations, you'll need to create a class the extends WebSercurityConfigurerAdapter with the annotation @Configuration, @EnableWebSecurity
+
+You'll need to overwrite two methods, 
+UserDetailsService
+You need an object of this so, you add @bean annotation
+Here you can use the userdetails from the database or statically written. 
+You can use the class User to create a user. 
+methods it has: withDefualtPasswordEncoder()
+You return the details as an object od InMemoryUserDetailsManager() which takes the list with users.
+
+eg:
+@Bean
+@Override
+protected UserDetailsService userDetailsService(){
+List<UserDetails> users = new ArrayList<>();
+users.add(User.withDefaultPasswordEncoder().username(username("navin").password("kjfhdsak").role("USER").build()); //helps you create a user with the given name, password, roles.
+return new InMemoryUserDetailsManager(users);
+}
+
+Using an external database-----------------
+You'll need regular dependencies and configurations that are used in db connection
+You'll need a class with the table schema
+create the following class it has functions that are new, play close attention.
+
+eg:
+@Service
+@Autowired
+private userDetailsService userDetailsService;
+
+@Bean
+public AuthenticationProvider authProvider(){
+DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+provider.setUserDetailsService(userDetailsService);
+provider.setPasswordEncoder(you can mention the encoding method);
+return provider;
+}
+
+You also need a class to make userDetailsService to connect with the dap layer. 
+Create a new class. This class will implement userDetailsService.
+You get a class to override
+public UerDetails loadUserByUsername(String username) throws UsernameNotFoundException{
+User user = repo.findByUserName(username);
+if(user == null)
+throw new UsernameNotFoun Exception("User 404");
+
+
+}
+
+You'll need another class which implements the UserDetails
+
+You'll create another interface "repository" which will extend JpaRepository. This is similar to a repoistories we saw above.
+
+The ending is a bit fuzzy: 1:21:50 - please watch tutorial starting here again.
+
+Bcrypt - hashing function that can be used in spring security.
+
+provider.setPasswordEncoder(new BcryptPasswordEncoder);
+
+The second method you'll be overriding in the class extending webSecurityConfigureerAdapter is to not show the default login page given by the spring but to show the page we want. It is configure method.
+protected void configure(HttpSecurity http) throws Exception{
+http
+.csrf().disable()
+.authorizeRequests()http.antMatcher("/login").permitAll()
+.anyRequest().authenticated().
+.and() 
+.formlogin()
+.loginPage("/login").permitAll()
+.and()
+.logout().invalidateHttpSession(true)
+.clearAuthentication(true)
+.logoutRequestMatcher(new AntPathMatcher("/logout"))
+.logoutSuccessUrl("/logout-success").permitAll();
+}
+
+OAuth2 ---- Used to let the user log in from different accounts like google, faceboot and GitHub.
+
+You'll need a dependency spring security oauth2
+You need to use the annotation 
+@EnabeOAuth2Security on the class extending WebSecurityConfigurerAdapter
+
+When using the OAuth2, you'll not need to override authProvider method.
+YOu'll only need to override the configure method with thte following code
+
+http
+.csrf().disable()
+.authorizeRequests()http.antMatcher("/login").permitAll()
+.anyRequest().authenticated()
+
+You need to do some configurations in the application properties. These are some static configurations that need to be done. 
+These need the client id and client secret. You can get them from the google cloud> Api and services> credentials> OAuth consent screens -> you gotta do some basic stuff in the gui
+
+You need to create OAuth API credentials. Use those credentials in the application properties.
+
+Then, create a method as, 
+@RequestMapping("user")
+@ResponseBody
+public Principal user(Principal principal){
+return principal;
+}
+
+You'll now get the google login page to log into the website.
+
+-------------------Microservices-----------------
+
+Microservices enable us to divide or use different small feature or function to make a big project. It enables us to ude multiple different technologies in the same project.
+All these services communicate via API Gateway. They use Http Request and Respnse to communicate. It has end points.
+
+Each microservice is a project. While creating a microservice, you need to have the dependencies, OpenFeign and eureka client. These dependencies an be mentioned during creating the project itself.
+
+
+DIDN'T DO MICROSERVICES BECAUSE I'M A LOSER
+
+
+TEARS IN MY EYES. DID I REALLY PARTIALLY COMPLETE A FULL 48 HOUR TUTORIAL??????
+I'M PROUD OF MYSELF. SOMEBODY PLEASE RECOGNISE MEEE. I NEED VALIDATION FFS.
+
+JWT - JSON Web Tokens
+Go through https://medium.com/@tericcabrel/implement-jwt-authentication-in-a-spring-boot-3-application-5839e4fd8fac
+You create a UserEntity which extends UserDetails class. 
+It needs to override a few methods. 
+You'll use a service class which has the annotation @Service
+
+when sending request from potman, use http://localhost:8080/ url.
+JWT Infrastructure = tools your backend uses to understand and trust tokens it issued earlier
+
+
+
+
+
+
+
+
+
+
+-----------------------------ChatGPT summarized notes---------------------------------
+# 🧠 **SPRING BOOT & JAVA – EXAM / INTERVIEW CHEAT SHEET**
+
+*(Signal only. No noise.)*
+
+---
+
+## 🔹 1. CORE JAVA — MUST KNOW
+
+### OOP
+
+* Encapsulation → private fields + getters/setters
+* Inheritance → `extends`
+* Polymorphism → method overriding
+* Abstraction → abstract classes & interfaces
+
+### Equality
+
+* `==` → reference comparison
+* `.equals()` → logical equality (override it)
+* Always override **hashCode()** when overriding equals
+
+### Collections
+
+* `List` → ordered, duplicates allowed
+* `Set` → unique values
+* `Map` → key–value pairs
+
+Most used:
+
+* `ArrayList`
+* `HashMap`
+* `HashSet`
+
+### Iteration
+
+```java
+for (Map.Entry<K,V> e : map.entrySet())
+```
+
+### Streams
+
+```java
+list.stream()
+    .filter()
+    .map()
+    .sorted()
+    .collect(Collectors.toList());
+```
+
+### Multithreading
+
+* `Thread` or `Runnable`
+* `start()` → creates new thread
+* `synchronized` → thread safety
+* `join()` → wait for thread
+
+---
+
+## 🔹 2. EXCEPTIONS (IMPORTANT)
+
+* Checked → must handle (`IOException`)
+* Unchecked → runtime (`NullPointerException`)
+
+```java
+try { }
+catch (Exception e) { }
+finally { } // always executes
+```
+
+Custom exception:
+
+```java
+class MyException extends Exception {}
+```
+
+---
+
+## 🔹 3. JDBC — CORE IDEA (NOT SYNTAX HEAVY)
+
+Steps:
+
+1. Load driver
+2. Create connection
+3. Create statement
+4. Execute query
+5. Process result
+6. Close resources
+
+Use **PreparedStatement** to prevent SQL injection.
+
+---
+
+## 🔹 4. SERVLET & JSP — CONCEPTUAL ONLY
+
+* Servlet → Controller
+* JSP → View
+* RequestDispatcher → server-side forward
+* sendRedirect → client-side redirect
+* Session → maintain login
+
+⚠️ Legacy knowledge — **do not use in new projects**
+
+---
+
+## 🔹 5. SPRING CORE (VERY IMPORTANT)
+
+### IOC & DI
+
+* Spring creates objects (beans)
+* You **don’t use `new`**
+
+Annotations:
+
+* `@Component`
+* `@Service`
+* `@Repository`
+* `@Autowired`
+
+Bean scopes:
+
+* Singleton (default)
+* Prototype
+
+---
+
+## 🔹 6. SPRING BOOT — MUST KNOW
+
+### Why Spring Boot?
+
+* Auto-configuration
+* Embedded server (Tomcat)
+* No XML
+* Faster setup
+
+Main annotation:
+
+```java
+@SpringBootApplication
+```
+
+Run:
+
+```java
+SpringApplication.run(App.class, args);
+```
+
+---
+
+## 🔹 7. REST API — CRITICAL SECTION
+
+### HTTP Methods
+
+* GET → Read
+* POST → Create
+* PUT → Update
+* DELETE → Delete
+
+### Controller
+
+```java
+@RestController
+@RequestMapping("/api")
+```
+
+### Mapping
+
+```java
+@GetMapping
+@PostMapping
+@PutMapping
+@DeleteMapping
+```
+
+### Parameters
+
+* `@PathVariable`
+* `@RequestParam`
+* `@RequestBody`
+
+### Response
+
+* JSON by default (Jackson)
+* Use `ResponseEntity<>` for status control
+
+---
+
+## 🔹 8. JPA & HIBERNATE — VERY IMPORTANT
+
+### Core Annotations
+
+```java
+@Entity
+@Id
+@GeneratedValue
+```
+
+### Relationships
+
+* `@OneToMany`
+* `@ManyToOne`
+* `@ManyToMany`
+
+### Fetch Types
+
+* `LAZY` → default
+* `EAGER` → loads joins immediately
+
+### Repository
+
+```java
+public interface Repo extends JpaRepository<Entity, ID> {}
+```
+
+### Query Methods
+
+```java
+findByName()
+findByAgeGreaterThan()
+```
+
+Custom query:
+
+```java
+@Query("from Entity e where e.name = :name")
+```
+
+---
+
+## 🔹 9. SPRING DATA JPA — INTERVIEW GOLD
+
+* No DAO implementation needed
+* Method names generate queries
+* Pagination & sorting built-in
+* Clean separation of layers
+
+---
+
+## 🔹 10. SPRING SECURITY — MUST KNOW (HIGH VALUE)
+
+### Authentication vs Authorization
+
+* Auth → who are you
+* Authorization → what can you access
+
+### Default Spring Security
+
+* Session-based
+* Cookie (`JSESSIONID`)
+
+⚠️ Not ideal for REST APIs
+
+---
+
+## 🔹 11. JWT (MANDATORY FOR MODERN APPS)
+
+### Why JWT?
+
+* Stateless
+* Scalable
+* Works with React/Angular
+* Used in microservices
+
+### Flow
+
+1. Login
+2. Generate token
+3. Send token in header:
+
+```
+Authorization: Bearer <token>
+```
+
+4. Filter validates token
+5. Access granted
+
+JWT contains:
+
+* Username
+* Roles
+* Expiry
+
+---
+
+## 🔹 12. SPRING AOP — BASICS ONLY
+
+Used for:
+
+* Logging
+* Security
+* Transactions
+
+Annotations:
+
+* `@Aspect`
+* `@Before`
+* `@After`
+* `@Around`
+
+---
+
+## 🔹 13. TESTING — JUNIT 5
+
+Annotations:
+
+* `@Test`
+* `@BeforeEach`
+* `@AfterEach`
+
+Assertions:
+
+* `assertEquals`
+* `assertThrows`
+* `assertTrue`
+
+---
+
+## 🔹 14. MAVEN — MUST KNOW
+
+* `pom.xml` → dependencies
+* `src/main/java`
+* `src/test/java`
+
+Used for:
+
+* Dependency management
+* Build automation
+
+---
+
+## 🔹 15. MICROSERVICES — CONCEPTUAL
+
+* Small independent services
+* Communicate via REST
+* API Gateway
+* Service discovery (Eureka)
+
+⚠️ Conceptual understanding enough for now
+
+
+
+
+
+
+
+

@@ -1,0 +1,437 @@
+Gen AI
+-----------------NLP------------------
+libraries: NLTK, Spacy
+NLTK Methods:
+sent_tokenize - from nltk.tokenize import sent_tokenise, returns list of sentences in the corpus. 
+word_tokenize - same as above but returns list of words.
+wordpunct_tokenize - words are split even if they have an ' eg: he'll will become ['he', ''', 'll']
+TreebankWordTokenizer - The '.' is considered with the previous word except for the last '.' which is taken as a new token.
+
+------------
+Stemming: reducing a word down to it's stem or root.
+PorterStemmer: from nltk.stem import PorterStemmer, doesn't always give the most accurate stemming
+RegexpStemmer: similar to above,it uses the regular expression to do the stemming. We can give our own custom regex.
+SnowballStemmer: has different language support. It works better than the other options not just for it's language support but also for the way it stems.
+
+-----------
+Lemmatization: It is like stemming. It gives out lemma as output which is the root word. It gives meaningful words. It used WordNet CorpusReader.
+WordNetLemmatizer: from nltk.stem import WordNewLemmatizer, We give it a pos tag which will change the way the word is lemmatized. lemmatizer.lemmatize("going", pos = 'v')
+
+-----------
+StopWords: Words that don't make significant difference.
+nltk.corpus import stopwords
+nltk.download('stopwords')
+stopwords.words('english')
+
+-----------
+POS tags: There are a lotta tags out there.
+nltk.pos_tag(words). For pos_tag to work, you need averaged_perceptron_tagger which is found in nltk. nltk.download('averaged_perceptron_tagger') 
+
+------------
+Named Entity Recognition: Person, Place, Date, Time, Money, Organization, Percent
+nltk.download('maxent_ne_chunker')
+nltk.download('words') //these are needed for the named entity recognitation.
+tag_elements = nltk.pos_tag(words)
+nltk.ne_chunk(tag_elements).draw() -> it gives a while graph like things of all entities.
+
+------------
+Steps tat the data set goes through---
+
+1.text preprocessing 1:
+Tokenization
+Lowercase the words
+Regular Expression 
+
+2.Text Preprocessing 2:
+Stemming
+Lemmatization
+Stop words
+
+3.Text -> Vectors 
+One Hot Encoder
+Bag of Words
+TF-IDF
+Word2Vec
+AvgWord2Vec
+
+4.ML Algorithms
+
+---------
+One Hot Encoding: It just has all the words in the vocabulary and each vector for a word has n digits(0/1) where n is the size of the vocab. All the digits are 0 except for 1 digit which will be one and where this 1 is placed will tell us the word. 
+It gives us a sparse matrix which usually leads to overfitting when used in ML algorithms. It doesn't capture any semantic meaning. Doesn't work when new words are added. But is easy to implement. 
+--------
+Bag of Words: After removing the stop words, you consider the frequency of the vocabulary. It doesn't have a whole vector for each word like the one hot encoder did. It considers the order of the words based on the frequency of the vocab. It forms a single vector for the entire sent by adding one or using one based on the type of bow at words that appear in the sentence and 0 in places where it doesn't. It doesn't consider the order of words in the sentence but only based on the order considered form the frequency. Semantic meaning not captured. 
+pd.red_csv()
+You do the regular cleaning like you would for any corpus. 
+re.sub('[^a-zA-Z]',' ',messages['message'][i])
+To remove any of the special chat or digits.
+from sklearn.feature_extraction.text import CountVectorizer you find this is int sklearn documentation where you see how exactly it works.
+
+---------
+Ngrams: combination of n words. unigrams, bigrams, trigrams
+These give a little more context than the above methods of vectorization. 
+n_grams (1, 1) -> gives unigrams
+	(1, 2) -> gives uni and bigrams
+	(1, 3) -> gives uni, bi and tri grams
+	(2, 3) -> gives bi and tri grams
+Count Vectorizer has an n_gram_range parameter which will also give you the n grams along with the vocab frequencies. 
+
+--------
+TF-IDF [Term Frequency - Inverse Document Frequency]
+evaluate how important a word is to a document in relation to a larger collection of documents
+TF = no of rep of words in sent/no of words in sent
+IDF = loge(no of sent/ no of sent containing the word) 
+they're both then multiplies to get the final vector.
+from sklearn.feature_extraction.text import TfidVectorizer 
+
+--------------
+Word Embeddings: Representation of words in the form of real-valued vector that encodes the meaning of the word. The words closer in vector space have similar meaning. 
+ 
+2 types:
+count of frequency - OneHot encoding, Bag of words, TF-IDF
+Deep learning trained model - Word2Vec
+
+---------------
+Word2Vec: It has a fixed set of dimensions and vocab size doesn't matter. It was created by Google. 2013. Neural Network that learns word associations from a corpus of text.
+It has upto 300 dimensions of feature representation. Each word has values for these 300 features. 
+We calculate the distance between the vectors using the cosine similarity.
+Distance = 1 - cosine Similarity(calculated with the angle between the vectors)
+Word2Vec is of two types again: CBow and skipgram
+It can be a pretrained model or we can train it from scratch.
+
+CBow - Continues Bag of Words. 
+We select a window size. For every window size in the corpus, the middle word is considered as output while the rest of the words in the same order are considered as input.
+CBow is a fully connected neural network. 
+
+Each input layer in the network corresponds to each window in the corpus. Then there's a hidden and output layer and they're all fully connected. 
+
+The output will be the vector of size window size. That will be the feature representation of the word. 
+
+The hidden layer has the number of nodes equal to the size of the window. 
+
+SkipGram: 
+Here, the input and output is opposite of how it is in the cbow.
+
+Only one input layer with n vectors and the hidden layer size is equal to window size and there are n output layers each layer the size of the window/hidden layer. 
+
+Small dataset - CBow
+huge dataset - SkipGram
+
+Adv: No sparce matrix like above. Dense Matrix
+Semantic info is getting captured
+fixed set of dimensions
+
+To implement Word2Vec we need the genism library
+!pip install ginsum
+import genism 
+from genism.models import Word2Vec, KeyedVectors
+import genism.downloader as apo
+wv = api.load('word2vec-google-news-300')
+vec_kind = wv['kind'] //it has 300 dimensions
+wv.most_similar('cricket')
+vec = wv['king'] - wv['man'] + wv['woman']
+wv.most_similar([vec]) //this gives you king, queen, monarch and such words.
+
+--------------Deep Learning---------------
+ANN
+CNN
+RNN - Simple RNN, LSTM/GRU, bidirectional RNN, Encoder/Decoder, Self Attention, Transformers.
+
+In NLP, sequence of the data is very important. 
+When we try and solve sentiment analysis with ANN, we need to, we would
+Text preprocess
+Text -> vectors
+And give the entire sentence vectors as input
+But the sequence of words is important for nlp and each word should be given one processed, backtracked and then another given.
+For this reason, we use RNN. Here the data is sequential.
+They have feedback loops. each node to each node in the layer.
+one input is passes at each t.
+
+----------Simple RNN-----------
+input, hidden, output.
+Each word is a new input. 
+Each hidden node will send feedback loop to itself and all the other nodes. 
+When the next input is given, the feedback loop of the first input will ensure there is data related to the first input too.
+
+Wnew = Wold - (\(\eta \)) derivative(loss)/derivative(Wold)
+
+The derivative gives us the slope of gradient descent.
+
+look into the formulae in the gfg link: https://www.geeksforgeeks.org/machine-learning/ml-back-propagation-through-time/
+
+Problems with simple rnn:
+Vanishing Gradient Problem
+Long term dependency can't be captured
+
+My Mathematics isn't strong is what I realised. Calculus is needed. When I'm free ig.
+
+TensorFlow or pytorch, I'm choosing tensorflow for now.
+Keras is like a wrap over tensorflow. 
+
+Steps in an ANN project:
+Convert the categorical variables into numerical variables
+Standardization
+create ann 
+
+
+Encoding for categorical variables
+label_encoder_gender=LabelEncoder()
+data['Gender']=label_encoder_gender.fit_transform(data['Gender']) 
+label encoder works well when there are only two values for the column
+
+When there are more than two values, we use one hot encoding.
+## Onehot encode 'Geography
+from sklearn.preprocessing import OneHotEncoder
+onehot_encoder_geo=OneHotEncoder()
+geo_encoder=onehot_encoder_geo.fit_transform(data[['Geography']]).toarray()
+geo_encoder #it returns the data of that column one hot encoded in an array
+onehot_encoder_geo.get_feature_names_out(['Geography']) #it returns the values that are being encoded.
+geo_encoded_df = pd.DataFrame(geo_encoder, columns = onehot_encoder_geo.get_feature_names_out(['Geography'])) # this line converts the encdoded data into different columns for each value and the columns will have 1 if that is the value for that row and 0 for the rest of the values.
+
+After we create any encoder, you need to save it. This will ensure that when you are using the model later for perdiction, the encoder values are the same. Models don't store preprocessing. We need to store the preprocessing separately.
+
+We then divide the data into dependent and independent.
+
+GO THEROUGH THE PROJECTS TO UNDERSTAND THIS SHIT.
+
+Standardization will makes all the values down to the same scale.
+you need to save your standard scalar too. 
+
+We use Dense library in keras to make an ann model. 
+It takes various parameters.
+
+1. Sequential 
+2. Dense
+3. Activation function
+4. Optimizer -> mostly used in back propagation. 
+5. Loss function 
+6. Metrics 
+7. Training -> logs -> folder -> Tensorboard -> Visualization
+
+Input layer has fixed number of nodes which are equal to the number of features in the data. 
+
+You create dense layers and these dense layers act as hidden layers and the last dense layer is the output layer. 
+
+early stopping: If the model reached a point where between each epoch, the values aren't changing a lot or they have reached a constant state, we don't need to go through with the rest of the epochs. That is when we use early stopping.
+
+Tensorboard is web-based visualization toolkit for machine learning.
+
+How to determine the number of hidden layers and neurons for an Artificial Neural Network(ANN)
+
+The number of hidden layers and neurons to use in an ANN:
+- start simple
+- grid search or random search
+- cross validation
+- heuristics and rules of thumb: no of neurons in the input layer should be between the size of input and output layer.
+Start with 1-2 hidden layers.
+
+
+In grid method, 
+You create a method that creates a model based on the number of dense layers mentioned. 
+Create a model
+then create grid parameters
+param_grid = {
+'neurons' : [16, 32, 64, 128],
+'layers' : [1, 2],
+'epochs' : [50, 100]
+}
+Create a gridSearchCV model which is going to take the grid paramerters
+after training and executing the gridSearchCV, it is going to give us the best combination of the parameters.
+
+Deep Learning project
+Embedding layer: used to convert words into words into vectors. 
+In out project, we are using the IMDB dataset which has movie reviews. So, we'll need to use some kind of embeddings like word to vec or the others. 
+
+pad sequence: used to make the sentences of equal length. pre adds extra zeros at the beginning of the sentences with less words and post does the opposite.
+
+-------LSTM (Long Short Term Memory) RNN--------
+RNN can't solve long term dependency leading to the vanishing gradient problem
+
+Go through: https://colah.github.io/posts/2015-08-Understanding-LSTMs/
+It is like a better version of RNN. Extending it's capabilities and making it more effective.
+
+RNN only has one tanh gate.
+LSTM RNN has 3 main gates:
+forget gate
+input gate & candidate memory
+output gate
+
+There are two feed back loops.
+One acts as short term and one acts as the long term memory
+
+look at the architecture diagram. 
+The line at the top is for the memory cell which handles long term memory. Here we are removing some context and adding some contect using the point operations.  
+
+forget gate:
+ht-1 hidden state from previous time stamp
+xt word passed as input rn
+
+both the ht-1 and xt are concatenated and given as input to the forget layer.
+
+input gate and candidate memory:
+You have two layers here. One for sigma fn and other for tanh.
+Here any new information that's needed to be added to the memory cell is added. 
+It'll add information based on context.
+
+output gate:
+it outputs memory cell(long term memory) and hidden state(short term memory)
+
+GRU is a type of LSTM RNN
+Gated Recurrent Unit
+
+regular lstm takes longer time to train because of two different memory streams. 
+in gru, these two memory cells are combined
+
+update gate
+reset gate
+temporary hidden state
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Since we don't really have a proper structure and syllabus coming to a topic such as GenAI, I'm going to first collect information on where to properly find the genAI resources to learn from. This bit is the notes on how to learn. Or maybe a checklist if you wanna call it that.
+
+I am a “Gen AI Engineer” :’) so i think i might be able to provide some guidance here. I’ve only talked about text models here. So:
+
+Learn about the attention mechanism. (No need to deep dive. Just understand what it does).
+
+Transformers vs RNNs vs LSTM/GRU (Again a brief overview should suffice).
+
+Different types of LLMs based on transformers. Encoder-Decoder, Decoder-Decoder, etc. Just skim through what types of architectures are popular LLMs such as GPT 3.5/4, Llama2, Mistral 7B or 8x7B based on.
+
+Open Source vs Closed Source LLMs: Which ones are better at the moment? Different companies involved in the LLM rat race such as OpenAI, Google DeepMind, Mistral, Anthropic, etc. How to access these? For open source explore platforms such as Huggingface and Ollama.
+
+Prompt Engineering: Get comfortable with writing prompts. I would suggest Andrew NGs short course on prompt engineering to understand methods such as few shot learning.
+
+Learn about each of these: What are tokens? What are Vector Embeddings and what are some popular embedding model available today?Why do we need VectorDBs such as FAISS, Pinecone or ChromaDB etc? What does context length of an LLM mean?
+
+What is Quantization of LLM weights? Difference between 4-bit, 8-bit, 16-bit LLMs.
+
+Retrieval Augmented Generation or RAG: Understand how training data used for LLMs might not have all the info you need, RAG allows you to perform question answering on your personal documents. At this point, you might want to explore frameworks such as Langchain anf LlamaIndex. These provide one stop solution for all GenAI related requirements of your application.
+
+Finetuning LLMs: Why do we need to finetune LLMs? How is it different from RAG? How much GPU memory/VRAM would I need to finetune a small LLM such as Llama2? Techniques such as LoRA, QLoRA, PEFT, DPO etc. Finetuning an LLM would require some understanding of frameworks such as Pytorch or tensorflow.
+
+Advanced features such as Agents, Tool use, Funtion calling, Multimodal LLMs, etc.
+
+Access various opensource models such from ollama or huggingface. Also get familiarized with using OpenAI’s API.
+
+I would also suggest try to work with streamlit. It’s a very convenient way of creating a frontend for your application.
+
+These were some points that i thought you might find useful. If you have any further questions, please feel free to reach out.
+
+
+I’m not aware of any one place where you can learn all of these. You might need to read up on each of these individually. However, here are some yt channels i would recommend:
+
+Sam Witteveen
+
+Code Emporium
+
+1littlecoder
+
+Developers Digest
+
+Prompt Engineering
+
+Get comfortable with working in colab. After that proceed to creating some apps using streamlit.
+
+chatgpt checklist
+☐ Understand what Generative AI is (and how it differs from ML, DL, and traditional NLP)
+☐ Explain why LLMs are probabilistic text generators, not knowledge bases
+☐ Understand tokens, tokenization, and context windows
+☐ Explain why word order and context matter in language models
+☐ Understand why transformers replaced RNNs and LSTMs
+☐ Explain self-attention in simple terms
+☐ Understand encoder vs decoder roles in transformers
+☐ Understand how LLMs are pretrained on large corpora (conceptual)
+☐ Understand instruction tuning and why it improves usability
+☐ Understand RLHF at a high level (human feedback improves alignment)
+☐ Explain why LLMs hallucinate and why confidence ≠ correctness
+☐ Explain why LLMs cannot verify facts internally
+☐ Understand where GenAI fits in real backend systems
+☐ Explain why GenAI should not replace deterministic business logic
+☐ Understand LLMs as API-based services
+☐ Understand prompt → inference → response lifecycle
+☐ Explain system messages vs user messages
+☐ Understand temperature, top-p, and randomness control
+☐ Understand token usage and cost implications
+☐ Write clear, unambiguous prompts
+☐ Use few-shot prompting effectively
+☐ Enforce structured outputs (JSON) from LLMs
+☐ Handle LLM failures and malformed outputs
+☐ Build a simple text summarization feature using an LLM
+☐ Validate and clean user inputs before sending to an LLM
+☐ Understand what embeddings are and why they capture semantic meaning
+☐ Explain how embeddings represent text as vectors
+☐ Understand cosine similarity and semantic search
+☐ Understand why LLMs do not have real memory
+☐ Explain the motivation behind Retrieval Augmented Generation (RAG)
+☐ Understand retrieval → context injection → generation flow
+☐ Explain when RAG is better than fine-tuning
+☐ Implement a basic RAG pipeline (documents → embeddings → retrieval → answer)
+☐ Understand document chunking and why it matters
+☐ Apply overlap chunking to preserve context
+☐ Understand semantic chunking at a conceptual level
+☐ Understand why traditional SQL databases are unsuitable for semantic search
+☐ Understand the role of vector databases (FAISS / Chroma conceptually)
+☐ Understand trade-offs between retrieval speed and accuracy
+☐ Integrate a GenAI component with a backend service (e.g., Spring Boot calling an LLM API)
+☐ Implement timeout handling and fallback responses for LLM calls
+☐ Understand why LLM output evaluation is non-trivial
+☐ Understand human vs automated evaluation methods
+☐ Understand prompt regression testing
+☐ Understand fine-tuning conceptually and when it helps
+☐ Understand why fine-tuning is expensive and often unnecessary
+☐ Understand parameter-efficient fine-tuning (LoRA / PEFT conceptually)
+☐ Understand tool / function calling in LLMs
+☐ Understand how LLMs interact with external APIs safely
+☐ Understand why tool calling ≠ autonomous agents
+☐ Understand what AI agents actually are (without hype)
+☐ Understand common agent failure modes
+☐ Understand prompt injection attacks
+☐ Apply basic input and output guardrails
+☐ Validate LLM outputs before using them in applications
+☐ Understand latency issues in LLM-based systems
+☐ Understand token and cost optimization techniques
+☐ Understand caching strategies for LLM responses
+☐ Understand streaming responses and when to use them
+☐ Understand production concerns: logging, monitoring, and rollback
+☐ Understand ethical concerns and bias in LLM outputs
+☐ Understand responsible AI usage in real systems
+☐ Design an end-to-end GenAI system architecture diagram
+☐ Identify failure points in a GenAI system
+☐ Explain RAG, hallucinations, and fine-tuning trade-offs clearly in interviews
+☐ Confidently explain when NOT to use GenAI
+☐ Build or demo at least one GenAI feature integrated into a backend service

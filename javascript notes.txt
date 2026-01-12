@@ -1,0 +1,378 @@
+rounding = Math.round(x)
+'hello' + 3 = 'hello3'
+adds from left to right I,e., '$' + 1.2 + 3.1 = '$1.23.1'
+`hello` = template string, allows interpolation using ${}
+eg: `Item (${1 + 1})`
+template strings are multiline strings
+onclick = to act when button is clicked 
+comment = // /* */
+console.log() prints in console
+can use $, _ in variable name
+inserts last ; automatically
+naming convention = Camel case 
+let
+const - can't change the value 
+var - used in older scripts don't us it as mch anymore cause it doesn't really follow the rules of the scope
+typeof varname;
+== != tries to convert the both values to the same type
+=== !== srict comparision
+scope {} help us aviod naming conflicts
+falsy values = false, 0, '', Nan, undefined, null
+false && codestatement => guard operator - the right side statement wont be executed in such case 
+use guard operators if you want the statement only to be executed if the first stands true 
+|| default operator
+functions:
+function fname(){
+}
+
+just return without anything returns undefined 
+if else if else
+while using javascript inline, you'll have to put it in style argument in a quote as a string
+objects -> const product = {name: 'socks',
+price: 1990};
+the property doesn't have to be in a string quotation.
+use a semicolon after the end of the object 
+to use the items, use product.name - do notation
+product['name'] - bracket notation
+bracket notation helps us use properties that wouldn't be possible with dot notation like delivery-time. To use properties like that in a object, we can use the following syntax.
+var product = {
+name : 'myname',
+['delivery-time'] : '5:30', //use with or without brackets
+};
+property value pair 
+delete product.property to delete something 
+you can create a function or objects within the object
+
+JSON - JavaScriptObjectNotation 
+JSON is simple to object in js but it has less features 
+in json, the names have to be in double quote and single quotes don't work
+we can use json by json.strigify(objname)
+json doesn't support function 
+typeof jsono object gives string 
+json.parse() to convert back to javascript objct 
+
+to store in local storage so that the object is more permanent
+localStorage.setItem('message', 'hello')
+localStorage.getItem('message' ) 
+localStoeage.removeItem() 
+
+str.length
+str.toUpperCase()
+autoboxing -> js wraps the sting into a special object where it has properties. not just strings but numbers and Boolean etc. It doesn't work with null or undefined
+objevys are references 
+
+const obj2 = obj1 onl creates a rferece to obj1
+
+destructing-> const { message, price } = obect4 this creates a referent to the poperty directky 
+
+shorthand property and method
+
+DOM - document object - builtin object for javascript
+document.body.innerHTML = "hello"
+document.title
+document.querySelector() -> returns the first occurrence
+to refer to classes of html tags use .classname 
+
+.innerText will give just the tect and removes the spces unlike innerHTML
+
+typecasting -> Number(variable)
+onclick(), onkeydown()
+
+events and eventlisteners
+
+window oject referncs the browser
+
+buttenElement.classList.add(classname) or .remove()
+
+const arrays = [10, 20, 30]
+array is an object
+arrays can store all types of elements
+Array.isArray([1, 2]) -> true
+myarr.length
+myarr.push(100)
+myarr.splice(0, 1) 1st arg - index we want to remove, 2nd arg - no of values to remove
+
+advanced functions 
+functions can be values to a variable
+functions can be anonymous
+cn pass functions to functions called callback functions 
+setTimout(function, timelimit) -> asynchronous code 
+setInterval(function, tume)
+clearInterval(name)
+array.forEach(function(value,index){}) -> use return like break
+arrowfunction 
+const fn = (param1, 2,) => {
+};
+const oneLine = () => 2 + 3; one like arrow function
+
+.addeventlistener(event, functiontorun)
+.removeEventListener
+
+document.querySelectorAll() to select all the elements of that class 
+
+arr.filter((value, index) =>{
+} -> return true of false, if false is returned for an element, the element is not added to the array or else the element is added to the array.
+
+arr.map((value, index) = > {
+} - transform elements in the array
+
+git, gitub
+number.tofixed(2) gives number with two floating points 
+
+dta attribute in html is similar to html attribute, it starts with data-
+can be accessed using .dataset.attriute 
+
+
+type = module i html allows the js file to be able to read from other files 
+
+import files - import {modulefunction or date comma seperated} from 'module relative location'
+
+to use it in html, give type = "module" in script tag
+
+use .remove() to remove gtml from dom elements 
+external library - code that's on the internet. call it like you would any other script.
+load external libraries first so that you can use them in your code from internal scripts.
+DayJS external library 
+a = dayjs() gives today's date
+a.add(7, 'days) to add to the date 
+a.format('dddd, MMMM D')
+ESM version = ECMAScript Module
+a version that works with Js modules
+you can use it as modules with export and import using the url
+
+you don't need to use the {} in the importing when you're exporting default export. there can only be one default export.
+
+to export a function by default
+
+export default fun;
+
+you can do this when importing from an ems version of a library 
+
+------------------JavaScript from Traversy media---------------------
+
+alert("lksg");
+<script src = ""></script> to connect to another file
+console.log("to print in the console of the browser");
+consile.error()
+console.warning()
+const
+var: global scoped, not used anymore
+let 
+refer above for more info
+String
+Numbers
+Boolean
+null //when used typeof, it gives object
+undefined
+
+typeof x //to get the type of the variable
+template string uses `` refer above
+s.length
+s.toUpperCase()
+s.substring()
+s.split()
+
+const numbers = new Array(1, 2, 3, 4, 5);
+const numbers = [1, 2, 3, 4]
+array can have more than one data type
+numbers.push(number);
+numbers.unshift(number); //to add in the beginning
+numbers.pop();
+numbers.isArray(); //true/false
+numbers.indexOf();
+
+Objects are dictionaries
+you can access using '.'
+you can create variables out of a dictionary keys:
+const {firstName, lastName} = person; //considering the person object has the first and last name in them. now we can use them like variables itself.
+The keys in the object do not have to be strings but if you're going for a JSON format, then you'd need to make the keys into strings.
+To convert objects to JSON
+const todoJSON = JSON.stringify(todos);
+foreach loop -> look into this
+todos.forEach(function(todo { 
+console.log(todo.text);
+});
+
+we can use map instead of foreach. In map, you should assign it to another variable.
+const todoText = todos.map(function(todo){
+return todo.text;
+});
+
+we can use filter to return only what is needed.
+const todoText = todos.filter(function(todo) {
+return todo.isCompleted == true;
+});
+
+you can combine the filter with map like.
+
+const todoText = todos.filter(function(todo) {
+return todo.isCompleted == true;
+}).map(function(todo){
+return todo.text;
+});
+
+
+function --- 
+function addNums(num1, num2){
+console.log(num1 + num2);
+}
+
+arrow function ----
+const  addNums = (num1, num2) => {
+return num1 + num2;
+}
+
+when it is only one line function, you don't need to use the braces and the line can be in the same line as the =>
+
+in such one line functions, you don't need to use the return keyword. 
+
+Constructor functions - OOPS
+function Person(firstName, lastName, dob){
+this.firstName = firstName;
+....
+}
+
+It works the same as a class.
+const person1 = new Person("","");
+
+to add funtions:
+function Person(firstName, lastName, dob){
+this.firstName = firstName;
+....(
+this.getBirthYear = function (){
+return this.dob.getFullYear();
+}
+}
+
+
+You can create functions inside the constructor class or outside the constructor fucntion using the prototype method. 
+Person.prototype.getBirthYear = function() {
+return this.dob.getFullYear();
+}
+this function is now added to the constructor functionn and can be used in the same way.
+
+You can create classes using the class keyword
+
+Class Person{
+constructor(){ //takes properties
+this.firstName = firstName;
+....
+}
+getBirthYear(){ //doesn't need the function keyword
+return this.dob.getFullYear();
+}
+}
+
+console.log(window);
+window oubject is a parent object of the browser. It has multiple methods in it like alert etc.  
+
+Selectors
+single element:
+document.getElementById();
+document.querySelector('.classname'); //it supports almost all of them. You can do it all with this method.
+
+multiple element:
+document.querySelectorAll('.classname');
+.getElementsByClassName('');
+.getElementsByTagName('');
+
+You can use the document selectors to manipulate the document.
+
+const ul = document.querySelector('.items');
+ul.remove();
+ul.lastElementChild().remove();
+ul.firstElemetChild().textContent = "Hello";
+ul.children[1].innerText = "Somethign";
+ul.lastElementChild().innerHTML = "<h1> Hello <h1>";
+
+const btn = document.querySelector('.btn');
+btn.style.background = 'red';
+
+btn.addEventListener('click' (e) => { //the actions can be mouseover, mouseout
+e.preventDefault();
+console.log(e.target.id);
+document.querySelector('body').classList.add('bg-dark');
+
+});
+
+ 
+inputselectorname.value: to get the input value
+setTimeout(() => msg.remove(), 3000); 
+
+const li = document.createElement('li');
+li.appendChid(document.createTextNode(""));
+
+sorting:
+const sortedCompanies = companies.sort(function(c1, c2){
+if(c1.start > c2.start){
+return -1;} //no sorting
+else{
+return 1; //sorts
+}
+}
+};
+
+
+if you only need it to be sorted in ascending order, you can simple give
+ag.sort()
+
+reduce is used for aggregation. It is going to make something like getting the sum of elements from the array without using loops.
+
+const ageSum  = ages.reduce(function(total, age){
+return total + age;
+}, 0);
+
+or
+
+const ageSum = ages.reduce((total, age) =>total + age, 0); 
+
+const totalYears = companies.redue((total, company) => total + (company.end - company.start), 0);
+
+
+Callback, Async await and Promises ----------
+Server calls take some time. This might stop the flow of the execution an block it. We can avoid that using asynchronous programming.
+callbacks:
+You use callback in the function arguments and in the function.
+
+There is a get posts function which is going to show the posts in the html, then the createPost has the callback thing.
+
+function createPost(post, callback){
+SetTimeout(()=> {
+posts.push(post);
+callback();
+}, 2000);
+}
+
+When calling the createPost, we do the following.
+createPost({the post object}, getPosts); //here getPosts is a function name
+
+so bascically, you're sending the function as a parameter which is going to be calledback after the first function ends.
+
+Promises:
+
+imagine the same get post function here too
+function createPost(post){
+return new Promise((resolve, reject) => {
+setTimeout(() => {
+posts.push(post);
+const error = false;
+if(!error){
+resolve();
+}
+else{
+reject('ehkj');
+}
+}, 2000);
+});
+}
+
+when calling, we do this.
+
+createPost({post obj}).then(getPosts);
+
+
+
+
+
+
+

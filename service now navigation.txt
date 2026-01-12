@@ -1,0 +1,81 @@
+users, roles and groups - system security > users and groups > users/roles/groups
+or
+user administration > users/groups/roles
+
+user criteria - all > service catalog > user criteria
+or
+all > knowledge > user critera
+
+create incident - all > incident > create new
+
+my work/my group work - all > service desk > my group work/my work
+
+employee center portal > all > self-service > employee center
+
+my company to change logo > all > system properties > my company 
+
+plugins > all > admin center > application manager
+
+companies list - all > user administration > companies 
+
+update browser tab label - all > system properties > system 
+
+all system properties > sys_properties.list
+
+application menus - all > system definition > application menus
+
+modules - all > system definition > modules 
+
+tables - all > system definition > tables
+
+tabl and fild attributes - all > sys dfini > dictionary
+
+form configu - form additional menu > configure > form builder/design/layout
+
+to add new fields to a form - all > system definition > tables 
+or 
+configure > form builder > add new field
+
+add new choice > right click on choice label > configure choices > add new
+
+delete a choice > right click> configure dictionary > delete 
+
+all > systrm import sets > load data
+
+all > system import sets > cerate transform map
+
+all > knowledge > administration > guided setup
+
+all > knowledge > articles > import articles
+
+show publish checkbox - all > knowledge > administration > properties 
+
+all > now mobile app > knowledge base
+
+all > service catalog > catalog definitions > maintain items
+
+all > process automation > workflow studio
+
+all > platform analytics > library > data visualizations
+all > platform analytics > analytics center > create new visualizations
+
+all > system notifications > email > notifications
+
+all > system mailbox > outbound > outbox
+
+all > system policy > email > layouts
+
+all > system notification > email > templates
+
+all > system notification < email > notifications
+
+all > system update sets > local update sets
+
+all > system update sets > retrieved update sets
+related links > import update set from XML
+
+
+
+
+
+

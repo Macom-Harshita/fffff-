@@ -1,0 +1,330 @@
+<h1> to <h6>
+<p>
+<strong>
+<em>
+<b>
+<article>
+<header>
+<nav>
+<footer>
+@copy etc symbols
+inside tags you put css
+style = "font-family : dfghj; font-size:dfghj"
+or use <style> tag in header and customize your styling
+or link to your css file in header using the following:
+<link href = "jka.css", rel = "stylesheet"/>
+css:
+font-family
+font-size
+font-weight
+text-align
+line-height
+text-decoration
+font-variant
+color
+border
+padding
+background-color
+list-style-type
+<div id = ""> can be used once
+use # and div id to access div for styling
+<span class = ""></span> can be used mulitple times
+use . to refer to span class while styling
+these span classes can be nested within eachother 
+>>if we are using fonts from google fonts, we need to luse link and refer to that stylesheet like any other cc file. you'll find the link in google fonts online
+>>we can customize what all we want to import from that stylesheet so the load time is reduced.
+>>milligram, take links and paste them near the style in head of the document
+>>lists
+ex <ul>
+<li>gh</li>
+<li>dfgh</li>
+</ul>
+or <ol>
+</ol>
+ul of ol can have class name 
+<ul class = "ghj">
+hyperlinks
+use <a> tag
+ex <a href = "ghj">jks</a>
+if you are refering to other html file, makesure they are in your directory 
+in style tag, you can style your link, how they look and everything 
+a:link{
+color:red;
+}
+a:hover{
+font-weight:bold;
+color: browm
+}
+a:visited{
+color:green
+} 
+the order of the styling matters
+>>table
+<table cellspacing = "10" cellpadding = "10" border = "0">
+<tr>
+<
+</tr>
+<th>dfijl</th>
+<th>slfksl</th>
+<tr>
+<td rowspan = "2">hjk</td>
+<td column span = "2"></td>
+</tr>
+<tr>
+</tr>
+<tr>
+</tr>
+</table>
+>>>css for table
+background-color
+border
+border-collapse
+padding
+font-family 
+font-size
+we can use these styling for only th or td or tr
+we can give class to tr
+
+media
+keep the media in the same directory 
+<img src = "jak" alt = "hj" />
+styling 
+width
+border
+we can make the image into a hyper link just by placing the image tag inside the hyperlink tag<a>
+<audio controls = "Controls">
+<source src -= "dfghjk"/>
+</audio>
+<video> is same as the audio
+
+
+forms
+<form action = "#" method = "post">
+<input type = "text, password, email, tel, number, date, checkbox, radio" id = "gh" name = "ghj/>
+you can use the label tag before the input tag to put the label to the input box.
+the id is used to identify 
+<label for = "id">gh</label>
+<label for = "age">age</label>
+<input type = "number" id = "age" name = "age" min = "0" max = "150"/>
+<input type = "checkbox" name = "fgh" value = "fgd">vghjk
+<input type = "checkbox" name = "fgh" value = "ghj">vghjk
+<input type = "checkbox" name = "fgh" value = "ghhhgj">vghj
+<input type = "radio" name = "fgh" value = "ghj">vghjk
+when we are doing checkboxes or radio options, we need to put the same name for a similar set
+<select>
+<option value = "1"> under 30000</option>
+<option value = "1"> under 30000</option>
+<option value = "1"> under 30000</option>
+</select>
+this gives drop down options 
+
+
+HTML travesty media--------
+<!-- Comments are written here -->
+inline tags: do not start a line when you use them <a> <img> <span>
+block line tags: a new line for every tag <div> <h1> <p> <form>
+<strong></strong> - for bold text
+<em></em> - italics 
+in <a> tags, we use target = "_blank" to make the link open in another tab and not change the one we currently are in.
+tags have attributes wich provide more information about the specifications.
+<ul> unordered list
+<li> list item
+<ol> ordered list
+<table> 
+<thead> <tr> <th>
+<tbody> <td>
+<form action = "" method = "">
+<label>
+<input type = "" name = ""> types: text, Email, textarea, number, date, submit
+<select> for otpions dropdown
+<option>
+placeholder argument's value is shown in the input field
+
+<button>
+<img src = "">
+<blockquote> 
+
+semantic tags tell meaning of that part of the html 
+
+CSS travesty media----------
+Cscading Stylesheet
+
+inline css: inside the html tag
+internal css: inside <style> tag
+external css: in another file
+
+inline:
+<h1 style = "color:red">jkadg</h1>
+
+internal:
+<head>
+<style type = "text/css"> <!-- the type = "text/css" thing isn't needed in html5 it was for previous versions -->
+h1{
+color:blue
+}
+</style>
+</head>
+
+external:
+<link rel = "stylesheet" href = "">
+in file,
+body{
+color: red;
+background: coral
+}
+
+types of colors:
+color names 
+html5 color names
+hexadecimal
+RBG
+
+
+the html tags can be give class. This class is used in css to style all of them together.
+
+A class is used to style multiple elements (reusable), while an id is used to target one unique element per page. 
+
+To target class, we use .classname in css.
+the lengths can be in pixels which is static or in percentage which is going to be responsive. There are many others of that sort.
+
+*{
+} //these styles will apply for all the elements
+
+box model:
+content
+padding
+border
+margin
+
+We can target specific element in a class as well.
+.box-1 h1
+
+for the ui to respond to the actions, we use element:action
+eg. a:hover{
+}
+
+hover
+active
+visited
+
+look into display attribute
+
+if you want to target a certain type of elements in a single element tag, 
+.my-form input[type = "text"
+
+when selecting an id, we use #idname
+
+positioning: look into these
+static
+relative 
+absolute 
+fixed
+initial
+inherit
+
+min-width / min-height: Sets the smallest size an element can be. The element can grow larger, but not smaller.
+max-width / max-height: Sets the largest size an element can be. The element can shrink, but not grow larger.
+
+the min max elements are used for the flexibility when the tab size changes.
+
+@media(max-width:600px) is a CSS rule used in responsive web design to apply specific styles only when the viewport (browser window or device screen) is 600 pixels wide or narrower. 
+
+the meta on the top is the data about the file and other details. It has two attributes. One is name and the other contents mostly.
+<meta name = "description" content = "">
+<meta name = "keywords" content = "">, author etc
+<meta charset = "utf-8">
+for responsive websites, you use viewport
+<meta name = "viewport" content = "width=divice-width">
+
+We can create a container class which can consistently keep everything in the middle.
+
+Float left and float right will make them not block elements and fit them into the same line.
+
+look at flexboxes and grids
+look into its properties
+display: flex | inline-flex;
+flex-direction: row | column
+flex-wrap: wrap | nowrap | wrapreverse //makes the divs go to the next line when there is no space in the current one.
+flex-basis: <length> //it's basically length but more in flex language.
+justify-content: flex-start | flex-end | center
+align-self: flex-start | flex-end | center
+align-items: flex-start | flex-end | center
+align-content: flex-start | flex-end | center
+flex-grow: <number>;
+flex-shrink: <number>;
+flex: <integer>;
+order: <integer>; //where in the flex box it will be
+flex-grow: <number>;
+flex-shrink: <number>;
+flex: <integer>; //this is like the ratio of how much is width is taken
+order: <integer>;
+
+
+
+style properties
+background-color
+color
+font-family: Areal, Helevetica, sans-serif (here we can give multiple incase the browser can't find the first, it goes for second and so on)
+font-size
+font-weight
+font: normal 16px Areal, He... (in the font tag, we can give all the above 3 properties)
+line-height
+margin-top, bottom right left
+the above can be written in one single margin attribute as well
+width
+margin: auto keeps the div in the middle 
+padding 
+border: 3px dotted
+border-right: 5px red solid
+border-width
+border-top-style
+border-bottom-width
+padding-top
+text-decoration: underline
+letter-spacing
+word-spacing
+border-radius
+text-align: center
+list-style: square 
+list-style: none
+list-style-image: url('the photo path')
+display: block (uses the whole line)
+float: left
+box-sizing: border-box // this will make sure the border and padding is considered while making the width percentage work.
+clear:both //this is used after a floated object to start in a new line again.
+background-image: url()
+background-repeat: no-repeat
+background-position: you can give px or center center
+.my-list li:first-child
+.my-list li:last-child
+.my-list li:nth-child(5) you can use even in place of the number
+overflow: hidden
+li{
+display:inline
+}
+
+@media(max-width:600px)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
