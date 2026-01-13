@@ -16,6 +16,11 @@ git config --global user.name "navin"
 git config --global user.email "xyz@gmail.com"
 //the above two commands can be used to set the user details 
 
+to make sure the default git branch is main: 
+git config --global init.defaultBranch main
+
+git help config - to get git commands.
+
 staging area: it's a place where git knows what files to track. 
 
 working directory: A working directory is the specific folder on a computer's file system where a program or command-line interface is currently operating.
@@ -31,6 +36,9 @@ git add filename.txt: to add a file to the staging area.
 stage is where you hold changes we intend to include in our next commit. It allows you to selectively choose which modifications from your working directory will be part of the snapshot.
 commit is a snapshot of a project.  
 git add .: to add all the files to the staging area.
+
+This will be change the files which are added and then modified back to the state they were in the staging area.
+git restore filename
 
 git log: to see all the commits made so far.
 git log --pretty=oneline: to get the commits and their messages without other info for readability.
@@ -49,6 +57,8 @@ git diff --staged: difference between stages and last committed.
 git rm --cached creds.txt: This removes the file from the staging area and then it is supposed to be committed to be deleted. To remove a file from local repo which is committed. Don't delete the files in working repo and expect them to be deleted in the git commit or the local repo.
 
 git clone remoterepourl: clones the code.
+we can remove git folder when you're cloning only to work with it but not going to contribute to it. YOu can do that using:
+rm -rf .git
 git branch -M main: to name your branch main after you initialise git.
 
 https needs you to verify your account everytime you commit to a different repo even from the same device. ssh needs you to only very yourself once in a single device. To do that use the following command. 
@@ -99,6 +109,8 @@ git merge feature1 //to merge two branches
 You need to push this to remote after you do this to have changes
 
 git pull origin main //to pull the updated code from the remote repo
+
+gitignore: to mention files that needn't be tracked
 
 ************************************************************************************************************************************************************
 
